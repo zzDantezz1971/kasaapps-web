@@ -38,9 +38,11 @@
     .app .desc { grid-column: 1 / -1; margin: 0; font-size: 17px; line-height: 1.5; color: var(--fg); }
     .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
     .facts li { padding: 6px 12px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted); }
-    .play { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 0 22px; border-radius: 16px; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink); font-family: 'Barlow Condensed', sans-serif; font-size: clamp(17px, 5vw, 22px); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 28px rgb(201 164 71 / .25); }
+    .play { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 0 22px; border-radius: 16px; background: linear-gradient(135deg, #F6D77A 0%, #E0B13E 45%, #B9872A 100%); color: var(--ink); font-family: 'Barlow Condensed', sans-serif; font-size: clamp(17px, 5vw, 22px); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 28px rgb(224 177 62 / .32), inset 0 1px 0 rgb(255 255 255 / .35); }
     .play:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
     .play svg { width: 24px; height: 24px; flex: none; }
+    .legal { grid-column: 1 / -1; margin: -4px 0 0; text-align: center; font-size: 14px; }
+    .legal a { color: var(--muted); }
     .soon { margin: 22px 0 0; padding: 18px 20px; border-radius: 18px; border: 1px dashed var(--line); color: var(--muted); font-size: 16px; text-align: center; }
     footer { padding: 26px 0 calc(30px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
     footer p { margin: 4px 0; }
@@ -82,6 +84,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.3-9.7z"/><path fill="currentColor" d="M17.1 15.3 14.6 12.7 5.6 22.1l10.5-6z" opacity=".8"/><path fill="currentColor" d="m5.6 1.9 9 9.4 2.5-2.6z" opacity=".8"/><path fill="currentColor" d="m18.2 9.4-2.9 2.9 2.9 3 2.4-1.4a1.7 1.7 0 0 0 0-3.1z" opacity=".9"/></svg>
         Descarrega-la a Google Play
       </a>
+      <p class="legal"><a href="https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html">Política de privacitat</a></p>
     </article>
 
     <p class="soon">Més apps en camí.</p>
@@ -90,7 +93,6 @@
   <footer>
     <div class="wrap">
       <p>© 2026 Kasa Apps</p>
-      <p><a href="https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html">Política de privacitat de Kasa Fit</a></p>
     </div>
   </footer>
 </body>
