@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Kasa Apps · Apps fetes amb cura, en català</title>
   <meta name="description" content="Kasa Apps fa aplicacions mòbils en català, senzilles, sense anuncis i sense registres. La primera: Kasa Fit, exercicis a casa." />
-  <meta name="theme-color" content="#0F0D08" />
+  <meta name="theme-color" content="#121C42" />
   <link rel="canonical" href="https://kasaapps.cat/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kasa Apps" />
@@ -19,26 +19,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #0F0D08; --bg-2: #15120B; --surface: #1B1810; --line: #362E1F; --fg: #F4F1EA; --muted: #B9B2A3; --gold: #C9A447; --gold-2: #E2C77E; --ink: #1A1406; }
+    :root { --bg: #080B18; --surface: #111A3A; --line: #26356E; --fg: #FFFFFF; --muted: #AEB8D6; --blue: #5B86FF; --blue-2: #8FAEFF; --ink: #FFFFFF; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    a { color: var(--gold-2); }
+    html, body { margin: 0; background: linear-gradient(180deg, #121C42 0%, #0A1030 45%, #080B18 100%) fixed var(--bg); color: var(--fg); font-family: Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--blue-2); }
     .wrap { max-width: 760px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
-    header { padding: 56px 0 36px; text-align: center; background: radial-gradient(120% 90% at 50% 0%, #2A2416 0%, var(--bg) 70%); }
+    header { padding: 56px 0 36px; text-align: center; background: radial-gradient(circle at 50% 0%, rgb(61 107 245 / .45) 0%, rgb(61 107 245 / 0) 60%), radial-gradient(circle at 80% 10%, rgb(40 62 150 / .5) 0%, rgb(40 62 150 / 0) 45%); }
     .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
-    .roof { width: 84px; height: 42px; color: var(--gold); }
+    .roof { width: 84px; height: 42px; color: var(--blue); }
     h1 { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(48px, 12vw, 76px); line-height: .95; letter-spacing: .01em; text-transform: uppercase; }
-    .tagline { margin: 14px 0 0; font-size: clamp(19px, 4.6vw, 23px); font-weight: 600; color: var(--gold-2); }
+    h1 span { font-style: italic; color: var(--blue); text-shadow: 0 8px 28px rgb(61 107 245 / .4); }
+    .tagline { margin: 14px 0 0; font-size: clamp(19px, 4.6vw, 23px); font-weight: 600; color: var(--blue-2); }
     main { padding: 8px 0 40px; }
     h2 { margin: 0 0 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
     .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-    .app { display: grid; grid-template-columns: 64px 1fr; gap: 12px 14px; align-items: center; padding: 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+    .app { display: grid; grid-template-columns: 64px 1fr; gap: 12px 14px; align-items: center; padding: 16px; border-radius: 20px; background: rgb(17 26 58 / .8); border: 1px solid var(--line); box-shadow: 0 10px 40px rgb(61 107 245 / .15); }
     .app img { width: 64px; height: 64px; border-radius: 15px; }
     .app h3 { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; }
-    .app .sub { margin: 3px 0 0; font-size: 15px; font-weight: 600; color: var(--gold-2); }
+    .app .sub { margin: 3px 0 0; font-size: 15px; font-weight: 600; color: var(--blue-2); }
     .app .tags { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
     .actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .play { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: linear-gradient(135deg, #F6D77A 0%, #E0B13E 45%, #B9872A 100%); color: var(--ink); font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgb(224 177 62 / .25), inset 0 1px 0 rgb(255 255 255 / .35); }
+    .play { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: linear-gradient(135deg, #7FA0FF 0%, #5B86FF 45%, #3D6BF5 100%); color: var(--ink); font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 22px rgb(61 107 245 / .45), inset 0 1px 0 rgb(255 255 255 / .3); }
     .play:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
     .play svg { width: 20px; height: 20px; flex: none; }
     .legal { font-size: 13px; color: var(--muted); }
@@ -52,7 +53,7 @@
     <div class="wrap">
       <div class="brand">
         <svg class="roof" viewBox="0 0 84 42" aria-hidden="true"><path d="M6 38 42 6l36 32" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h1>Kasa Apps</h1>
+        <h1>Kasa <span>Apps</span></h1>
       </div>
       <p class="tagline">Apps fetes amb cura, en català</p>
     </div>
