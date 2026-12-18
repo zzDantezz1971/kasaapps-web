@@ -44,7 +44,12 @@
     .play:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
     .play svg { width: 20px; height: 20px; flex: none; }
     .legal { font-size: 13px; color: var(--muted); }
-    .soon { display: flex; align-items: center; justify-content: center; min-height: 96px; margin: 0; padding: 16px; border-radius: 20px; border: 1px dashed var(--line); color: var(--muted); font-size: 15px; text-align: center; }
+    .next { padding: 10px; border-radius: 26px; border: 1px dashed var(--line); display: flex; flex-direction: column; gap: 10px; }
+    .next > h3 { margin: 6px 6px 2px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .app.coming { box-shadow: none; background: rgb(17 26 58 / .5); }
+    .app.coming img { opacity: .9; }
+    .badge { grid-column: 1 / -1; justify-self: start; margin: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgb(245 190 60 / .45); background: rgb(245 190 60 / .12); color: #F5BE3C; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .badge svg { width: 16px; height: 16px; flex: none; }
     .press { margin: 14px 6px 4px; }
     .press h4 { margin: 0 0 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
     .clip { display: block; padding: 14px 16px; border-radius: 16px; background: rgb(8 11 24 / .55); border: 1px solid var(--line); color: var(--fg); text-decoration: none; }
@@ -96,7 +101,27 @@
         </a>
       </div>
       </section>
-      <p class="soon">Més apps en camí.</p>
+      <section class="next" aria-label="Properament">
+        <h3>Properament · Noves apps en camí</h3>
+        <article class="app coming">
+          <img src="img/kasa-inversio-192.png" alt="Icona de Kasa Inversió" width="64" height="64" />
+          <div>
+            <h3>Kasa Inversió</h3>
+            <p class="sub">Gestiona la teva cartera d’inversió</p>
+            <p class="tags">Pensada per a petits inversors · En català</p>
+          </div>
+          <p class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</p>
+        </article>
+        <article class="app coming">
+          <img src="img/kasa-parking-192.png" alt="Icona de Kasa Parking" width="64" height="64" />
+          <div>
+            <h3>Kasa Parking</h3>
+            <p class="sub">On està? Recorda on has aparcat el cotxe</p>
+            <p class="tags">Totalment automatitzada · En català</p>
+          </div>
+          <p class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</p>
+        </article>
+      </section>
     </div>
 
   </main>
