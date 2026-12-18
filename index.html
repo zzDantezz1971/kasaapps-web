@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Kasa Apps · Apps fetes amb cura, en català</title>
   <meta name="description" content="Kasa Apps fa aplicacions mòbils en català, senzilles, sense anuncis i sense registres. La primera: Kasa Fit, exercicis a casa." />
-  <meta name="theme-color" content="#121C42" />
+  <meta name="theme-color" content="#FBF8F2" />
   <link rel="canonical" href="https://kasaapps.cat/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kasa Apps" />
   <meta property="og:title" content="Kasa Apps · Apps fetes amb cura, en català" />
-  <meta property="og:description" content="La primera: Kasa Fit, el teu gimnàs a casa, en català. Gratis a Google Play." />
+  <meta property="og:description" content="Kasa Apps fa aplicacions mòbils en català, senzilles, sense anuncis i sense registres. La primera: Kasa Fit, exercicis a casa." />
   <meta property="og:image" content="https://kasaapps.cat/img/kasa-fit-og.jpg" />
   <meta property="og:url" content="https://kasaapps.cat/" />
   <link rel="icon" href="img/kasa-fit-192.png" />
@@ -18,118 +18,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <style>
-    :root { --bg: #080B18; --surface: #111A3A; --line: #26356E; --fg: #FFFFFF; --muted: #AEB8D6; --blue: #5B86FF; --blue-2: #8FAEFF; --ink: #FFFFFF; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; background: linear-gradient(180deg, #121C42 0%, #0A1030 45%, #080B18 100%) fixed var(--bg); color: var(--fg); font-family: Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    a { color: var(--blue-2); }
-    .wrap { max-width: 760px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
-    header { padding: 56px 0 36px; text-align: center; background: radial-gradient(circle at 50% 0%, rgb(61 107 245 / .45) 0%, rgb(61 107 245 / 0) 60%), radial-gradient(circle at 80% 10%, rgb(40 62 150 / .5) 0%, rgb(40 62 150 / 0) 45%); }
-    .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
-    .roof { width: 84px; height: 42px; color: var(--blue); }
-    h1 { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(48px, 12vw, 76px); line-height: .95; letter-spacing: .01em; text-transform: uppercase; }
-    h1 span { font-style: italic; color: var(--blue); text-shadow: 0 8px 28px rgb(61 107 245 / .4); }
-    .tagline { margin: 14px 0 0; font-size: clamp(19px, 4.6vw, 23px); font-weight: 600; color: var(--blue-2); }
-    main { padding: 8px 0 40px; }
-    h2 { margin: 0 0 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-    .apps { display: flex; flex-direction: column; gap: 16px; }
-    .group { padding: 10px; border-radius: 26px; border: 1px solid var(--line); background: rgb(17 26 58 / .35); }
-    .app { display: grid; grid-template-columns: 64px 1fr; gap: 12px 14px; align-items: center; padding: 16px; border-radius: 20px; background: rgb(17 26 58 / .8); border: 1px solid var(--line); box-shadow: 0 10px 40px rgb(61 107 245 / .15); }
-    .app img { width: 64px; height: 64px; border-radius: 15px; }
-    .app h3 { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; }
-    .app .sub { margin: 3px 0 0; font-size: 15px; font-weight: 600; color: var(--blue-2); }
-    .app .tags { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-    .actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .play { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: linear-gradient(135deg, #7FA0FF 0%, #5B86FF 45%, #3D6BF5 100%); color: var(--ink); font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 22px rgb(61 107 245 / .45), inset 0 1px 0 rgb(255 255 255 / .3); }
-    .play:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
-    .play svg { width: 20px; height: 20px; flex: none; }
-    .legal { font-size: 13px; color: var(--muted); }
-    .next { padding: 10px; border-radius: 26px; border: 1px dashed var(--line); display: flex; flex-direction: column; gap: 10px; }
-    .next > h3 { margin: 6px 6px 2px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-    .app.coming { box-shadow: none; border-color: rgb(38 53 110 / .6); background: radial-gradient(120% 90% at 0% 0%, rgb(91 134 255 / .16) 0%, rgb(91 134 255 / 0) 60%), radial-gradient(90% 80% at 100% 100%, rgb(245 190 60 / .10) 0%, rgb(245 190 60 / 0) 60%), rgb(17 26 58 / .35); }
-    .app.coming > img, .app.coming > div { opacity: .55; filter: saturate(.6); }
-    .badge { grid-column: 1 / -1; justify-self: start; margin: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgb(245 190 60 / .45); background: rgb(245 190 60 / .12); color: #F5BE3C; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .badge svg { width: 16px; height: 16px; flex: none; }
-    .press { margin: 14px 6px 4px; }
-    .press h4 { margin: 0 0 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-    .clip { display: block; padding: 14px 16px; border-radius: 16px; background: rgb(8 11 24 / .55); border: 1px solid var(--line); color: var(--fg); text-decoration: none; }
-    .clip:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
-    .clip .src { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .clip .ttl { margin: 6px 0 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
-    .clip .go { margin: 10px 0 0; font-size: 15px; font-weight: 700; color: var(--blue-2); }
-    footer { padding: 26px 0 calc(30px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
-    footer p { margin: 4px 0; }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
     <div class="wrap">
-      <div class="brand">
-        <svg class="roof" viewBox="0 0 84 42" aria-hidden="true"><path d="M6 38 42 6l36 32" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h1>Kasa <span>Apps</span></h1>
-      </div>
+      <svg class="roof" viewBox="0 0 84 42" aria-hidden="true"><path d="M6 38 42 6l36 32" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>Kasa <span>Apps</span></h1>
       <p class="tagline">Apps fetes amb cura, en català</p>
     </div>
   </header>
 
   <main class="wrap">
-    <h2>Les nostres apps</h2>
-
-    <div class="apps">
-      <section class="group" aria-label="Kasa Fit">
-      <article class="app">
-        <img src="img/kasa-fit-192.png" alt="Icona de Kasa Fit" width="64" height="64" />
-        <div>
-          <h3>Kasa Fit</h3>
-          <p class="sub">El teu gimnàs a casa, en català</p>
-          <p class="tags">Gratis · Veus en català · Sense anuncis · Sense registres</p>
-        </div>
-        <div class="actions">
-          <a class="play" href="https://play.google.com/store/apps/details?id=cat.exercicisacasa.app" aria-label="Descarrega Kasa Fit a Google Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.3-9.7z"/><path fill="currentColor" d="M17.1 15.3 14.6 12.7 5.6 22.1l10.5-6z" opacity=".8"/><path fill="currentColor" d="m5.6 1.9 9 9.4 2.5-2.6z" opacity=".8"/><path fill="currentColor" d="m18.2 9.4-2.9 2.9 2.9 3 2.4-1.4a1.7 1.7 0 0 0 0-3.1z" opacity=".9"/></svg>
-            Google Play
-          </a>
-          <a class="legal" href="https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html">Política de privacitat</a>
-        </div>
-      </article>
-      <div class="press">
-        <h4>Ens en fan ressò</h4>
-        <a class="clip" href="https://www.radiomaricel.cat/kasa-fit-una-app-per-fer-exercicis-a-casa-i-en-catala-des-de-sitges/">
-          <p class="src">Ràdio Maricel · Sitges · Desembre 2026</p>
-          <p class="ttl">Kasa Fit, una app per fer exercicis a casa i en català des de Sitges</p>
-          <p class="go">Escolta l’entrevista →</p>
-        </a>
-      </div>
-      </section>
-      <section class="next" aria-label="Properament">
-        <h3>Properament · Noves apps en camí</h3>
-        <article class="app coming">
-          <img src="img/kasa-inversio-192.png" alt="Icona de Kasa Inversió" width="64" height="64" />
-          <div>
-            <h3>Kasa Inversió</h3>
-            <p class="sub">Gestiona la teva cartera d’inversió</p>
-            <p class="tags">Pensada per a petits inversors · En català</p>
-          </div>
-          <p class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</p>
-        </article>
-        <article class="app coming">
-          <img src="img/kasa-parking-192.png" alt="Icona de Kasa Parking" width="64" height="64" />
-          <div>
-            <h3>Kasa Parking</h3>
-            <p class="sub">On està? Recorda on has aparcat el cotxe</p>
-            <p class="tags">Totalment automatitzada · En català</p>
-          </div>
-          <p class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</p>
-        </article>
-      </section>
-    </div>
-
+    <nav class="apps" aria-label="Les nostres apps">
+      <a class="btn" href="fit/">
+        <img src="img/kasa-fit-192.png" alt="" width="60" height="60" />
+        <span class="t"><b>Kasa Fit</b><small>El teu gimnàs a casa, en català</small></span>
+        <span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a class="btn coming" href="inversio/">
+        <img src="img/kasa-inversio-192.png" alt="" width="60" height="60" />
+        <span class="t"><span class="nm"><b>Kasa Inversió</b><small>Gestiona la teva cartera d’inversió</small></span><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</span></span>
+        <span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a class="btn coming" href="parking/">
+        <img src="img/kasa-parking-192.png" alt="" width="60" height="60" />
+        <span class="t"><span class="nm"><b>Kasa Parking</b><small>On està? Recorda on has aparcat</small></span><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</span></span>
+        <span class="ar" aria-hidden="true">›</span>
+      </a>
+    </nav>
   </main>
 
   <footer>
-    <div class="wrap">
-      <p>© 2026 Kasa Apps</p>
-    </div>
+    <div class="wrap"><p>© 2026 Kasa Apps</p></div>
   </footer>
 </body>
 </html>
