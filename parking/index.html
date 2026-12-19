@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Kasa Parking · Properament</title>
+  <title data-i18n="titlePark">Kasa Parking · Properament</title>
   <meta name="description" content="Kasa Parking: on està? Recorda on has aparcat el cotxe, de manera automàtica i en català. Properament." />
   <meta name="theme-color" content="#FBF8F2" />
   <link rel="canonical" href="https://kasaapps.cat/parking/" />
@@ -22,21 +22,23 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="gl">GL</button><button type="button" data-l="eu">EU</button></div>
   <main class="wrap">
     <a class="back" href="../">‹ Kasa Apps</a>
     <div class="hero coming-h">
       <img src="../img/kasa-parking-192.png" alt="Icona de Kasa Parking" width="112" height="112" />
       <h1>Kasa <span>Parking</span></h1>
-      <p class="sub">On està? Recorda on has aparcat el cotxe</p>
+      <p class="sub" data-i18n="parkSub2">On està? Recorda on has aparcat el cotxe</p>
     </div>
     <div class="card soonbox">
-      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</span>
-      <p>Una app per recordar on has aparcat el cotxe, totalment automatitzada i en català. Aviat la trobaràs a Google Play.</p>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="soon">Properament</span></span>
+      <p data-i18n="parkDesc">Una app per recordar on has aparcat el cotxe, totalment automatitzada i en català. Aviat la trobaràs a Google Play.</p>
     </div>
   </main>
 
   <footer>
-    <div class="wrap"><p>© 2026 Kasa Apps</p></div>
+    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
+  <script src="../i18n.js"></script>
 </body>
 </html>

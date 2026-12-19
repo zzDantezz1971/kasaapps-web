@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Kasa Fit · El teu gimnàs a casa, en català</title>
+  <title data-i18n="titleFit">Kasa Fit · El teu gimnàs a casa, en català</title>
   <meta name="description" content="Kasa Fit: exercicis a casa guiats en 3D i amb veu en català. Gratis, sense anuncis i sense registres." />
   <meta name="theme-color" content="#FBF8F2" />
   <link rel="canonical" href="https://kasaapps.cat/fit/" />
@@ -22,31 +22,33 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="gl">GL</button><button type="button" data-l="eu">EU</button></div>
   <main class="wrap">
     <a class="back" href="../">‹ Kasa Apps</a>
     <div class="hero">
       <img src="../img/kasa-fit-192.png" alt="Icona de Kasa Fit" width="112" height="112" />
       <h1>Kasa <span>Fit</span></h1>
-      <p class="sub">El teu gimnàs a casa, en català</p>
-      <p class="tags">Gratis · Veus en català · Sense anuncis · Sense registres</p>
+      <p class="sub" data-i18n="fitSub">El teu gimnàs a casa, en català</p>
+      <p class="tags" data-i18n="fitTags">Gratis · Veus en català · Sense anuncis · Sense registres</p>
     </div>
     <div class="card">
-      <p>Exercicis guiats en 3D, amb compte enrere i avisos per veu en català. Amb material o sense, per temps o per repeticions, amb historial, rellotge i medalles.</p>
+      <p data-i18n="fitDesc">Exercicis guiats en 3D, amb compte enrere i avisos per veu en català. Amb material o sense, per temps o per repeticions, amb historial, rellotge i medalles.</p>
       <div class="actions">
-        <a class="play" href="https://play.google.com/store/apps/details?id=cat.exercicisacasa.app" aria-label="Descarrega Kasa Fit a Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.3-9.7z"/><path fill="currentColor" d="M17.1 15.3 14.6 12.7 5.6 22.1l10.5-6z" opacity=".8"/><path fill="currentColor" d="m5.6 1.9 9 9.4 2.5-2.6z" opacity=".8"/><path fill="currentColor" d="m18.2 9.4-2.9 2.9 2.9 3 2.4-1.4a1.7 1.7 0 0 0 0-3.1z" opacity=".9"/></svg>Google Play</a>
-        <a class="legal" href="https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html">Política de privacitat</a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=cat.exercicisacasa.app" aria-label="Descarrega Kasa Fit a Google Play" data-i18n-aria="fitPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.3-9.7z"/><path fill="currentColor" d="M17.1 15.3 14.6 12.7 5.6 22.1l10.5-6z" opacity=".8"/><path fill="currentColor" d="m5.6 1.9 9 9.4 2.5-2.6z" opacity=".8"/><path fill="currentColor" d="m18.2 9.4-2.9 2.9 2.9 3 2.4-1.4a1.7 1.7 0 0 0 0-3.1z" opacity=".9"/></svg>Google Play</a>
+        <a class="legal" href="https://zzdantezz1971.github.io/kasa-fit-privacidad/privacidad.html" data-i18n="privacy">Política de privacitat</a>
       </div>
     </div>
-    <h2>Ens en fan ressò</h2>
+    <h2 data-i18n="press">Ens en fan ressò</h2>
     <a class="card clip" href="https://www.radiomaricel.cat/kasa-fit-una-app-per-fer-exercicis-a-casa-i-en-catala-des-de-sitges/">
-      <p class="src">Ràdio Maricel · Sitges · Desembre 2026</p>
+      <p class="src" data-i18n="pressSrc">Ràdio Maricel · Sitges · Desembre 2026</p>
       <p class="ttl">Kasa Fit, una app per fer exercicis a casa i en català des de Sitges</p>
-      <p class="go">Escolta l’entrevista →</p>
+      <p class="go" data-i18n="pressGo">Escolta l’entrevista →</p>
     </a>
   </main>
 
   <footer>
-    <div class="wrap"><p>© 2026 Kasa Apps</p></div>
+    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
+  <script src="../i18n.js"></script>
 </body>
 </html>

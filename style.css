@@ -57,5 +57,13 @@ h2 { margin: 26px 0 10px; font-family: 'Barlow Condensed', sans-serif; font-weig
 .why .ic { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); font-size: 20px; }
 .mail { width: 100%; justify-content: center; margin: 18px 0 10px; }
 .talk .legal { font-size: 14px; line-height: 1.45; }
+/* selector d'idioma */
+body { position: relative; }
+.lang { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); z-index: 2; }
+.lang button { min-width: 40px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: none; color: var(--sub); font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: .06em; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--fg); color: #FFF; }
+.lang button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.back { margin-right: 140px; }
+footer .geo { margin-top: 6px; font-size: 12px; opacity: .85; }
 footer { padding: 16px 0 calc(18px + env(safe-area-inset-bottom, 0px)); color: var(--sub); font-size: 13px; text-align: center; }
 footer p { margin: 0; }

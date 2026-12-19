@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Kasa Inversió · Properament</title>
+  <title data-i18n="titleInv">Kasa Inversió · Properament</title>
   <meta name="description" content="Kasa Inversió: gestiona la teva cartera d’inversió. Una app per a petits inversors, en català. Properament." />
   <meta name="theme-color" content="#FBF8F2" />
   <link rel="canonical" href="https://kasaapps.cat/inversio/" />
@@ -22,21 +22,23 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="gl">GL</button><button type="button" data-l="eu">EU</button></div>
   <main class="wrap">
     <a class="back" href="../">‹ Kasa Apps</a>
     <div class="hero coming-h">
       <img src="../img/kasa-inversio-192.png" alt="Icona de Kasa Inversió" width="112" height="112" />
       <h1>Kasa <span>Inversió</span></h1>
-      <p class="sub">Gestiona la teva cartera d’inversió</p>
+      <p class="sub" data-i18n="invSub">Gestiona la teva cartera d’inversió</p>
     </div>
     <div class="card soonbox">
-      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Properament</span>
-      <p>Una app pensada per a petits inversors, i en català. Aviat la trobaràs a Google Play.</p>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="soon">Properament</span></span>
+      <p data-i18n="invDesc">Una app pensada per a petits inversors, i en català. Aviat la trobaràs a Google Play.</p>
     </div>
   </main>
 
   <footer>
-    <div class="wrap"><p>© 2026 Kasa Apps</p></div>
+    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
+  <script src="../i18n.js"></script>
 </body>
 </html>
