@@ -48,5 +48,14 @@ h2 { margin: 26px 0 10px; font-family: 'Barlow Condensed', sans-serif; font-weig
 .soonbox { text-align: center; }
 .soonbox .pill { font-size: 17px; padding: 4px 14px; margin: 0 0 10px; }
 .soonbox .pill svg { width: 16px; height: 16px; }
+/* parla amb nosaltres */
+.talk { padding-bottom: 22px; }
+.talk h2 { margin-top: 8px; }
+.why { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.why li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; color: var(--sub); }
+.why b { display: block; color: var(--fg); font-size: 17px; }
+.why .ic { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); font-size: 20px; }
+.mail { width: 100%; justify-content: center; margin: 18px 0 10px; }
+.talk .legal { font-size: 14px; line-height: 1.45; }
 footer { padding: 16px 0 calc(18px + env(safe-area-inset-bottom, 0px)); color: var(--sub); font-size: 13px; text-align: center; }
 footer p { margin: 0; }
