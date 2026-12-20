@@ -94,7 +94,13 @@ async function hit(req, env) {
   const origin = req.headers.get('Origin') || '';
   const ua = req.headers.get('User-Agent') || '';
   const purpose = (req.headers.get('Sec-Purpose') || req.headers.get('Purpose') || req.headers.get('X-Purpose') || '').toLowerCase();
-  if (!ORIGINS.includes(origin) || BOT.test(ua) || /prefetch|preview|prerender/.test(purpose)) return new Response(null, { status: 204 });
+  // els avisos que no es compten es guarden marcats (skip) per poder revisar què arriba
+  let skip = null;
+  if (!ORIGINS.includes(origin)) {
+    if (origin && origin !== 'null') return new Response(null, { status: 204 });
+    skip = 'origen ' + (origin || 'buit');
+  } else if (BOT.test(ua)) skip = 'robot';
+  else if (/prefetch|preview|prerender/.test(purpose)) skip = 'precàrrega (' + purpose.slice(0, 30) + ')';
   let d = {};
   try { d = JSON.parse((await req.text()).slice(0, 2000)); } catch {}
   const now = Date.now();
@@ -107,8 +113,8 @@ async function hit(req, env) {
   const app = appOf(ua);
   if (app === 'Instagram' && (src === 'Facebook' || src === 'Directe')) src = 'Instagram';
   if (app === 'Facebook' && src === 'Directe') src = 'Facebook';
-  await env.DB.prepare('INSERT INTO hits (ts, day, hour, path, src, country, region, city, device, vid, ua, net) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(now, day, hour, cleanPath(d.p), src, cf.country || null, cf.region || null, cf.city || null, device, vid, app, String(cf.asOrganization || '').slice(0, 60) || null)
+  await env.DB.prepare('INSERT INTO hits (ts, day, hour, path, src, country, region, city, device, vid, ua, net, skip) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(now, day, hour, cleanPath(d.p), src, cf.country || null, cf.region || null, cf.city || null, device, vid, app, String(cf.asOrganization || '').slice(0, 60) || null, skip)
     .run();
   return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': origin } });
 }
@@ -147,23 +153,23 @@ async function api(url, env) {
   const W = 'day >= ? AND day <= ?';
   const PV = `${W} AND path != 'play'`;
   const totals = (a, b) => q(`SELECT
-      (SELECT COUNT(*) FROM hits WHERE ${PV}) AS visites,
-      (SELECT COUNT(DISTINCT vid) FROM hits WHERE ${PV}) AS visitants,
-      (SELECT COUNT(*) FROM hits WHERE ${W} AND path IN ('play','/kasafit')) AS play`, a, b, a, b, a, b);
+      (SELECT COUNT(*) FROM ok WHERE ${PV}) AS visites,
+      (SELECT COUNT(DISTINCT vid) FROM ok WHERE ${PV}) AS visitants,
+      (SELECT COUNT(*) FROM ok WHERE ${W} AND path IN ('play','/kasafit')) AS play`, a, b, a, b, a, b);
   const stmts = [
     totals(from, to),
     pfrom ? totals(pfrom, pto) : q('SELECT NULL AS visites, NULL AS visitants, NULL AS play'),
     r === 'avui'
-      ? q(`SELECT hour AS k, COUNT(*) AS n FROM hits WHERE ${PV} GROUP BY hour`, from, to)
-      : q(`SELECT day AS k, COUNT(*) AS n FROM hits WHERE ${PV} GROUP BY day ORDER BY day`, from, to),
-    q(`SELECT path AS k, COUNT(*) AS n FROM hits WHERE ${PV} GROUP BY path ORDER BY n DESC LIMIT 10`, from, to),
-    q(`SELECT src AS k, COUNT(*) AS n FROM hits WHERE ${PV} AND src != 'intern' GROUP BY src ORDER BY n DESC LIMIT 8`, from, to),
-    q(`SELECT region AS k, COUNT(DISTINCT vid) AS n FROM hits WHERE ${PV} AND country = 'ES' GROUP BY region ORDER BY n DESC`, from, to),
-    q(`SELECT country AS k, COUNT(DISTINCT vid) AS n FROM hits WHERE ${PV} GROUP BY country ORDER BY n DESC LIMIT 8`, from, to),
-    q(`SELECT device AS k, COUNT(DISTINCT vid) AS n FROM hits WHERE ${PV} GROUP BY device`, from, to),
-    q(`SELECT COUNT(DISTINCT vid) AS n FROM hits WHERE ts > ?`, now - 5 * 60000),
-    q(`SELECT MIN(day) AS first FROM hits`),
-    q(`SELECT ts, path, src, country, region, city, device, ua, net FROM hits WHERE path != 'play' ORDER BY ts DESC LIMIT 15`)
+      ? q(`SELECT hour AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY hour`, from, to)
+      : q(`SELECT day AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY day ORDER BY day`, from, to),
+    q(`SELECT path AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY path ORDER BY n DESC LIMIT 10`, from, to),
+    q(`SELECT src AS k, COUNT(*) AS n FROM ok WHERE ${PV} AND src != 'intern' GROUP BY src ORDER BY n DESC LIMIT 8`, from, to),
+    q(`SELECT region AS k, COUNT(*) AS n FROM ok WHERE ${PV} AND country = 'ES' GROUP BY region ORDER BY n DESC`, from, to),
+    q(`SELECT country AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY country ORDER BY n DESC LIMIT 8`, from, to),
+    q(`SELECT device AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY device`, from, to),
+    q(`SELECT COUNT(DISTINCT vid) AS n FROM ok WHERE ts > ?`, now - 5 * 60000),
+    q(`SELECT MIN(day) AS first FROM ok`),
+    q(`SELECT ts, path, src, country, region, city, device, ua, net, skip FROM hits ORDER BY ts DESC LIMIT 20`)
   ];
   const res = (await env.DB.batch(stmts)).map((x) => x.results);
   const body = {
@@ -243,7 +249,7 @@ h2 span{font:600 13px Barlow,sans-serif;letter-spacing:0;text-transform:none}
 .login input{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font:500 17px Barlow,sans-serif;color:var(--fg)}
 .login button{min-height:50px;border:0;border-radius:14px;background:var(--fg);color:#fff;font:800 19px 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
 .err{margin:0;color:var(--down);font-weight:600}
-.rc{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.rc:first-child{border-top:0;padding-top:0}.rc b{font-size:15px}.rc span{color:var(--sub)}`;
+.rc{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.rc:first-child{border-top:0;padding-top:0}.rc b{font-size:15px}.rc span{color:var(--sub)}.rc.off{opacity:.6}.rc .sk{color:var(--down);font-weight:600}`;
 
 const ROOF = '<svg viewBox="0 0 84 42" aria-hidden="true"><path d="M6 38 42 6l36 32" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TITLE = `<div class="top">${ROOF}<h1>Kasa <span>Stats</span></h1>`;
@@ -307,7 +313,7 @@ function load(r){document.querySelectorAll('.seg button').forEach(function(b){b.
   list($('sources'),d.sources,function(k){return k},function(k){return SRC[k]||'🌐'});
   list($('regions'),d.regions,function(k){return k?(REG[k]||k):'Desconeguda'});
   list($('countries'),d.countries,function(k){return k?(CN?CN.of(k):k):'Desconegut'});
-  $('recent').innerHTML=(d.recent||[]).length?d.recent.map(function(x){var t=new Date(x.ts).toLocaleString('ca',{timeZone:'Europe/Madrid',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});var pl=[x.city,x.region?(REG[x.region]||x.region):'',x.country?(CN?CN.of(x.country):x.country):''].filter(Boolean).join(', ');return '<div class="rc"><b>'+esc(t)+' · '+esc(PAGES[x.path]?PAGES[x.path][1]:x.path)+'</b><br><span>'+esc(x.src)+' · '+esc(x.ua||'?')+' · '+(x.device==='mobil'?'mòbil':'ordinador')+'</span><br><span>'+esc(pl||'?')+(x.net?' · '+esc(x.net):'')+'</span></div>'}).join(''):'<p class="empty">Encara no hi ha dades.</p>';
+  $('recent').innerHTML=(d.recent||[]).length?d.recent.map(function(x){var t=new Date(x.ts).toLocaleString('ca',{timeZone:'Europe/Madrid',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});var pl=[x.city,x.region?(REG[x.region]||x.region):'',x.country?(CN?CN.of(x.country):x.country):''].filter(Boolean).join(', ');return '<div class="rc'+(x.skip?' off':'')+'"><b>'+esc(t)+' · '+esc(x.path==='play'?'Clic a Play':(PAGES[x.path]?PAGES[x.path][1]:x.path))+'</b><br><span>'+esc(x.src)+' · '+esc(x.ua||'?')+' · '+(x.device==='mobil'?'mòbil':'ordinador')+'</span><br><span>'+esc(pl||'?')+(x.net?' · '+esc(x.net):'')+'</span>'+(x.skip?'<br><span class="sk">No comptada: '+esc(x.skip)+'</span>':'')+'</div>'}).join(''):'<p class="empty">Encara no hi ha dades.</p>';
   var dv=d.devices,t=dv.reduce(function(s,x){return s+x.n},0),mo=(dv.filter(function(x){return x.k==='mobil'})[0]||{n:0}).n,pm=t?Math.round(mo/t*100):0;
   $('devices').innerHTML=t?'<div class="split"><i style="width:'+pm+'%;background:var(--acc)"></i><i style="width:'+(100-pm)+'%;background:var(--soft)"></i></div><div class="leg"><span><s style="background:var(--acc)"></s>Mòbil '+pm+' %</span><span><s style="background:var(--soft)"></s>Ordinador '+(100-pm)+' %</span></div>':'<p class="empty">Encara no hi ha dades.</p>';
  }).catch(function(){})}

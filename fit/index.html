@@ -24,6 +24,23 @@
     // Kasa Stats: compta la visita sense cookies (pàgina, d'on ve i dispositiu)
     (function () {
       var u = 'https://kasa-stats.kasaapps.workers.dev/h';
+      // ?jo=1 marca aquest navegador com a teu i deixa de comptar-lo (?jo=0 ho desfà)
+      var jo = (location.search.match(/[?&]jo=([01])/) || [])[1];
+      try {
+        if (jo === '1') localStorage.setItem('kasa-jo', '1');
+        if (jo === '0') localStorage.removeItem('kasa-jo');
+      } catch (e) {}
+      if (jo) {
+        history.replaceState(null, '', location.pathname + location.search.replace(/([?&])jo=[01](&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
+        addEventListener('DOMContentLoaded', function () {
+          var t = document.createElement('div');
+          t.textContent = jo === '1' ? 'Aquest navegador ja no compta a Kasa Stats' : 'Aquest navegador torna a comptar a Kasa Stats';
+          t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;padding:10px 16px;border-radius:12px;background:#16181D;color:#fff;font:600 15px Barlow,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.2)';
+          document.body.appendChild(t);
+          setTimeout(function () { t.remove(); }, 3500);
+        });
+      }
+      try { if (localStorage.getItem('kasa-jo')) return; } catch (e) {}
       function send(p) {
         try {
           var d = JSON.stringify({ p: p, r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });

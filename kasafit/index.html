@@ -11,7 +11,9 @@
   <script>
     // compta la visita a Kasa Stats (sense cookies) i després va a Google Play
     (function () {
-      try {
+      var jo = false;
+      try { jo = !!localStorage.getItem('kasa-jo'); } catch (e) {}
+      if (!jo) try {
         var d = JSON.stringify({ p: '/kasafit', r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });
         if (navigator.sendBeacon) navigator.sendBeacon('https://kasa-stats.kasaapps.workers.dev/h', d);
       } catch (e) {}
