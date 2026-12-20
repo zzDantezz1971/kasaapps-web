@@ -3,6 +3,11 @@
 name: Kasa Stats (Cloudflare)
 on:
   workflow_dispatch:
+    inputs:
+      esborra:
+        description: 'Esborra totes les visites (no es pot desfer)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['stats-worker/**', '.github/workflows/stats.yml']
@@ -37,6 +42,11 @@ jobs:
           if [ -z "$ID" ]; then echo "::error::No s'ha pogut crear la base de dades D1"; exit 1; fi
           sed -i "s/REPLACE_D1_ID/$ID/" wrangler.toml
           wrangler d1 execute kasa-stats --remote --file schema.sql
+          wrangler d1 execute kasa-stats --remote --file migrate.sql || echo 'columna ua ja hi era'
+          wrangler d1 execute kasa-stats --remote --file migrate2.sql || echo 'columna net ja hi era'
+      - name: Esborra les visites
+        if: ${{ inputs.esborra }}
+        run: wrangler d1 execute kasa-stats --remote --command "DELETE FROM hits"
       - name: Publica el worker
         run: |
           wrangler deploy 2>&1 | tee deploy.log
