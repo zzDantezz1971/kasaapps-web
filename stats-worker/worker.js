@@ -164,9 +164,9 @@ async function api(url, env) {
       : q(`SELECT day AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY day ORDER BY day`, from, to),
     q(`SELECT path AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY path ORDER BY n DESC LIMIT 10`, from, to),
     q(`SELECT src AS k, COUNT(*) AS n FROM ok WHERE ${PV} AND src != 'intern' GROUP BY src ORDER BY n DESC LIMIT 8`, from, to),
-    q(`SELECT region AS k, COUNT(DISTINCT vid) AS n FROM ok WHERE ${PV} AND country = 'ES' GROUP BY region ORDER BY n DESC`, from, to),
-    q(`SELECT country AS k, COUNT(DISTINCT vid) AS n FROM ok WHERE ${PV} GROUP BY country ORDER BY n DESC LIMIT 8`, from, to),
-    q(`SELECT device AS k, COUNT(DISTINCT vid) AS n FROM ok WHERE ${PV} GROUP BY device`, from, to),
+    q(`SELECT region AS k, COUNT(*) AS n FROM ok WHERE ${PV} AND country = 'ES' GROUP BY region ORDER BY n DESC`, from, to),
+    q(`SELECT country AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY country ORDER BY n DESC LIMIT 8`, from, to),
+    q(`SELECT device AS k, COUNT(*) AS n FROM ok WHERE ${PV} GROUP BY device`, from, to),
     q(`SELECT COUNT(DISTINCT vid) AS n FROM ok WHERE ts > ?`, now - 5 * 60000),
     q(`SELECT MIN(day) AS first FROM ok`),
     q(`SELECT ts, path, src, country, region, city, device, ua, net, skip FROM hits ORDER BY ts DESC LIMIT 20`)
