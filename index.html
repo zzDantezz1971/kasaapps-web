@@ -20,7 +20,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script data-goatcounter="https://kasaapps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    // Kasa Stats: compta la visita sense cookies (pàgina, d'on ve i dispositiu)
+    (function () {
+      var u = 'https://kasa-stats.kasaapps.workers.dev/h';
+      function send(p) {
+        try {
+          var d = JSON.stringify({ p: p, r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });
+          if (navigator.sendBeacon) navigator.sendBeacon(u, d); else fetch(u, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+        } catch (e) {}
+      }
+      send(location.pathname);
+      document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="play.google.com"]'); if (a) send('play'); });
+    })();
+  </script>
 </head>
 <body>
   <header>
