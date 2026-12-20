@@ -174,6 +174,17 @@ async function api(url, env) {
   return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 }
 
+const IMG = 'https://kasaapps.cat/img/';
+const MANIFEST = JSON.stringify({
+  name: 'Kasa Stats', short_name: 'Kasa Stats', lang: 'ca', start_url: '/', scope: '/', display: 'standalone',
+  background_color: '#FBF8F2', theme_color: '#FBF8F2',
+  icons: [
+    { src: IMG + 'kasa-stats-192.png', sizes: '192x192', type: 'image/png' },
+    { src: IMG + 'kasa-stats-512.png', sizes: '512x512', type: 'image/png' },
+    { src: IMG + 'kasa-stats-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+  ]
+});
+
 const HTML = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 
 export default {
@@ -183,6 +194,7 @@ export default {
     if (url.pathname === '/h' && req.method === 'POST') return hit(req, env);
     if (url.pathname === '/login' && req.method === 'POST') return login(req, env);
     if (url.pathname === '/logout') return new Response(null, { status: 303, headers: { Location: '/', 'Set-Cookie': 'ks=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax' } });
+    if (url.pathname === '/manifest.webmanifest') return new Response(MANIFEST, { headers: { 'Content-Type': 'application/manifest+json' } });
     if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n');
     const ok = await authed(req, env);
     if (url.pathname === '/api') return ok ? api(url, env) : new Response('{}', { status: 401 });
@@ -238,7 +250,7 @@ const TITLE = `<div class="top">${ROOF}<h1>Kasa <span>Stats</span></h1>`;
 
 function page(body) {
   return `<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Kasa Stats</title><meta name="theme-color" content="#FBF8F2"><link rel="icon" href="https://kasaapps.cat/img/kasa-apps-64.png"><link rel="apple-touch-icon" href="https://kasaapps.cat/img/kasa-apps-180.png">
+<title>Kasa Stats</title><meta name="theme-color" content="#FBF8F2"><link rel="icon" href="https://kasaapps.cat/img/kasa-stats-64.png"><link rel="apple-touch-icon" href="https://kasaapps.cat/img/kasa-stats-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>${CSS}</style></head><body>${body}</body></html>`;
