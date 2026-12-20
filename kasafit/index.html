@@ -9,10 +9,12 @@
   <link rel="canonical" href="https://play.google.com/store/apps/details?id=cat.exercicisacasa.app" />
   <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0A1030; color: #FFFFFF; font: 18px system-ui, sans-serif; } a { color: #8FAEFF; }</style>
   <script>
-    // compta la visita a GoatCounter (sense cookies) i després va a Google Play
+    // compta la visita a Kasa Stats (sense cookies) i després va a Google Play
     (function () {
-      var u = 'https://kasaapps.goatcounter.com/count?p=' + encodeURIComponent('/kasafit') + '&r=' + encodeURIComponent(document.referrer) + '&rnd=' + Math.random();
-      try { if (navigator.sendBeacon) navigator.sendBeacon(u); else new Image().src = u; } catch (e) {}
+      try {
+        var d = JSON.stringify({ p: '/kasafit', r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });
+        if (navigator.sendBeacon) navigator.sendBeacon('https://kasa-stats.kasaapps.workers.dev/h', d);
+      } catch (e) {}
       setTimeout(function () { location.replace('https://play.google.com/store/apps/details?id=cat.exercicisacasa.app'); }, 150);
     })();
   </script>

@@ -8,3 +8,4 @@ Web de Kasa Apps: https://kasaapps.cat (GitHub Pages, branca main).
 - `style.css`: els estils de totes les pàgines (colors clars).
 - `kasafit/`: enllaç curt (kasaapps.cat/kasafit) que porta a Kasa Fit a Google Play.
 - `CNAME`: el domini propi.
+- `stats-worker/`: Kasa Stats, el comptador de visites (sense cookies) i el panell privat. És un Cloudflare Worker amb una base de dades D1; el publica `.github/workflows/stats.yml` amb els secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` i `STATS_PASSWORD` (la contrasenya del panell).
