@@ -7,6 +7,9 @@
 
 const ORIGINS = ['https://kasaapps.cat', 'https://www.kasaapps.cat'];
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|monitor/i;
+// xarxes de centres de dades (servidors, VPN): d'aquí no hi navega gent, hi corren programes.
+// No hi posem Cloudflare, Akamai ni Fastly: per allà passen els usuaris d'iPhone amb «Private Relay».
+const HOSTING = /hosting|\bhost|server|data ?cent|colocation|\bvps\b|amazon|\baws\b|google cloud|microsoft|azure|digital ?ocean|\bovh|hetzner|linode|vultr|choopa|constant company|contabo|leaseweb|scaleway|oracle|alibaba|tencent|huawei cloud|m247|datacamp|psychz|quadranet|colocrossing|hostinger|ionos|hivelocity|zenlayer|g-?core|netcup|interserver|ponynet|frantech|buyvm/i;
 const TZ = 'Europe/Madrid';
 const DAY = 86400000;
 
@@ -106,6 +109,7 @@ async function hit(req, env) {
   const now = Date.now();
   const { day, hour } = madrid(now);
   const cf = req.cf || {};
+  if (!skip && HOSTING.test(String(cf.asOrganization || ''))) skip = 'servidor';
   const ip = req.headers.get('CF-Connecting-IP') || '';
   const vid = (await sha(`${ip}|${ua}|${day}|${env.STATS_PASSWORD || 'kasa'}`)).slice(0, 16);
   const device = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? 'mobil' : 'ordinador';
