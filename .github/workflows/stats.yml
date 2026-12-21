@@ -46,6 +46,7 @@ jobs:
           wrangler d1 execute kasa-stats --remote --file migrate2.sql || echo 'columna net ja hi era'
           wrangler d1 execute kasa-stats --remote --file migrate3.sql || echo 'columna skip ja hi era'
           wrangler d1 execute kasa-stats --remote --file migrate4.sql
+          wrangler d1 execute kasa-stats --remote --file migrate5.sql
       - name: Esborra les visites
         if: ${{ inputs.esborra }}
         run: wrangler d1 execute kasa-stats --remote --command "DELETE FROM hits"
