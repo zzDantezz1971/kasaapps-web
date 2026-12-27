@@ -26,18 +26,31 @@
     noexisteix: ['No trobem aquesta compra. Si has pagat, escriu-nos i ho mirem.', 'No encontramos esta compra. Si has pagado, escríbenos y lo miramos.', 'We cannot find this purchase. If you paid, write to us and we will look into it.'],
     fet: ['Ja està activada en aquesta tauleta. Torna a l’app i continua.', 'Ya está activada en esta tableta. Vuelve a la app y continúa.', 'It is already active on this tablet. Go back to the app and carry on.'],
     escriu: ['Obre Kasa Fotos a la tauleta, ves a General, Llicència, i escriu aquest codi.', 'Abre Kasa Fotos en la tableta, ve a General, Licencia, y escribe este código.', 'Open Kasa Fotos on the tablet, go to General, Licence, and enter this code.'],
+    teva: ['Ja l’has comprada en aquest navegador. Aquest és el teu codi:', 'Ya la has comprado en este navegador. Este es tu código:', 'You already bought it in this browser. This is your code:'],
     copiat: ['Copiat', 'Copiado', 'Copied'],
     aviat: ['La descàrrega arriba aviat', 'La descarga llega pronto', 'Download coming soon']
   };
   var t = function (k) { return T[k][{ ca: 0, es: 1, en: 2 }[L]]; };
   var post = function (p, b) { return fetch(API + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); };
 
+  /* Si ja s'ha comprat des d'aquest navegador, es mostra el codi en lloc de tornar-la a oferir */
+  if ($('compra-b')) {
+    var meu = '';
+    try { meu = localStorage.getItem('kasa-fotos-codi') || ''; } catch (e) {}
+    if (/^KASA(-[A-Z2-9]{4}){3}$/.test(meu)) {
+      $('ja').hidden = false; $('ja-t').textContent = t('teva'); $('ja-c').textContent = meu; $('ja-n').textContent = t('escriu');
+      $('nova').hidden = true;
+    }
+  }
+
   /* Compra */
   if ($('compra-b')) {
     // El codi anònim de la tauleta arriba darrere de #, que no surt mai del navegador
     var d = (location.hash.match(/^#d=([0-9a-f]{64})$/) || [])[1] || '';
     if (d) { history.replaceState(null, '', location.pathname + '#compra'); $('compra').scrollIntoView(); }
+    var mode = '';
     fetch(API + 'botiga').then(function (r) { return r.json(); }).then(function (b) {
+      mode = b.estat;
       if (b.estat === 'tancada') { $('avis').textContent = t('tancada'); return; }
       if (b.estat === 'prova') $('avis').textContent = t('prova');
       $('compra-b').disabled = false;
@@ -50,7 +63,7 @@
         location.href = r.url;
       }).catch(function () { $('avis').textContent = t('error'); $('compra-b').disabled = false; });
     };
-    addEventListener('pageshow', function (e) { if (e.persisted) { $('compra-b').disabled = false; $('avis').textContent = ''; } });
+    addEventListener('pageshow', function (e) { if (e.persisted) { $('compra-b').disabled = false; $('avis').textContent = mode === 'prova' ? t('prova') : ''; } });
     fetch('kasa-fotos.apk', { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { var a = $('baixa'); a.removeAttribute('href'); a.classList.add('off'); a.querySelector('span').textContent = t('aviat'); });
   }
 
@@ -60,6 +73,7 @@
     var look = function () {
       post('pagament', { sessio: s }).then(function (r) {
         if (r.estat === 'pagada') {
+          try { localStorage.setItem('kasa-fotos-codi', r.codi); } catch (e) {}
           $('codi').textContent = r.codi; $('cc').hidden = false; $('estat').textContent = t(r.activada ? 'fet' : 'escriu');
         } else if (r.error === 'no trobat') $('estat').textContent = t('noexisteix');
         else if (++n < 15) setTimeout(look, 3000);

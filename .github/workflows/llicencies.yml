@@ -32,6 +32,10 @@ jobs:
           if [ -z "$ID" ]; then echo "::error::No s'ha pogut crear la base de dades D1"; exit 1; fi
           sed -i "s/REPLACE_D1_ID/$ID/" wrangler.toml
           wrangler d1 execute kasa-llicencies-ue --remote --file schema.sql
+      # Només recomptes, cap dada personal: els registres d'aquest repositori són públics
+      - name: Resum
+        run: |
+          wrangler d1 execute kasa-llicencies-ue --remote --json --command "SELECT (SELECT COUNT(*) FROM dispositius) dispositius, (SELECT COUNT(*) FROM compres WHERE dispositiu<>'') compres_app, (SELECT COUNT(*) FROM compres WHERE dispositiu<>'' AND estat='pagada') pagades_app, (SELECT COUNT(*) FROM compres WHERE dispositiu='') compres_web, (SELECT COUNT(*) FROM compres WHERE dispositiu='' AND estat='pagada') pagades_web, (SELECT COUNT(*) FROM llicencies) llicencies, (SELECT COUNT(*) FROM activacions) activacions" | tr -d '\n ' | grep -oE '"results":\[[^]]*\]' | sed 's/^/RESUM /' || true
       - name: Publica el worker
         run: wrangler deploy
       - name: Contrasenya del panell i clau de signatura
