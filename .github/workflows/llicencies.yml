@@ -55,3 +55,21 @@ jobs:
           echo "estat sense dades: $(curl -s -o /dev/null -w '%{http_code}' -X POST $U/v1/comprova -d '{}')"
           curl -s $U/v1/botiga; echo
           test -n "$K"
+      # Només amb una clau de prova: demana un pagament de mentida per saber si el compte de Stripe està a punt
+      - name: Comprova Stripe
+        env:
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+        run: |
+          case "$STRIPE_KEY" in
+            '') echo "STRIPE: falta el secret"; exit 0;;
+            sk_test_*|rk_test_*) ;;
+            sk_live_*|rk_live_*) echo "STRIPE: clau real, no es prova"; exit 0;;
+            *) echo "::error::STRIPE: la clau no té el format esperat"; exit 1;;
+          esac
+          curl -s https://api.stripe.com/v1/checkout/sessions -u "$STRIPE_KEY:" -H 'stripe-version: 2025-03-31.basil' \
+            -d mode=payment -d 'managed_payments[enabled]=true' -d 'line_items[0][quantity]=1' \
+            -d 'line_items[0][price_data][currency]=eur' -d 'line_items[0][price_data][unit_amount]=499' -d 'line_items[0][price_data][tax_behavior]=inclusive' \
+            -d 'line_items[0][price_data][product_data][name]=Prova' -d 'line_items[0][price_data][product_data][tax_code]=txcd_10202000' \
+            --data-urlencode 'success_url=https://kasaapps.cat/fotos/' > s.json
+          node -e 'const j=JSON.parse(require("fs").readFileSync("s.json"));console.log(j.error?"STRIPE ERROR: "+j.error.type+" "+(j.error.code||"")+" "+(j.error.param||"")+" "+j.error.message:"STRIPE BE: "+j.object+" "+j.amount_total+" "+j.currency+" managed="+JSON.stringify(j.managed_payments))'
+          echo "servidor: $(curl -s -X POST https://kasa-llicencies.kasaapps.workers.dev/v1/compra -d '{"app":"fotos"}' | sed -E 's#(https://checkout.stripe.com/).*#\1...#')"
