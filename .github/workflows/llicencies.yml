@@ -26,12 +26,13 @@ jobs:
       - run: npm i -g wrangler@4.169.1
       - name: Base de dades D1
         run: |
-          d1id() { wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const x=a.find(d=>d.name==="kasa-llicencies");process.stdout.write(x?(x.uuid||x.id||""):"")})'; }
+          d1id() { wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const x=a.find(d=>d.name==="kasa-llicencies-ue");process.stdout.write(x?(x.uuid||x.id||""):"")})'; }
           ID=$(d1id)
-          if [ -z "$ID" ]; then wrangler d1 create kasa-llicencies; ID=$(d1id); fi
+          if [ -z "$ID" ]; then wrangler d1 create kasa-llicencies-ue --location weur; ID=$(d1id); fi
           if [ -z "$ID" ]; then echo "::error::No s'ha pogut crear la base de dades D1"; exit 1; fi
           sed -i "s/REPLACE_D1_ID/$ID/" wrangler.toml
-          wrangler d1 execute kasa-llicencies --remote --file schema.sql
+          wrangler d1 execute kasa-llicencies-ue --remote --file schema.sql
+          wrangler d1 delete kasa-llicencies -y || echo 'la base antiga, buida, ja no hi és'
       - name: Publica el worker
         run: wrangler deploy
       - name: Contrasenya del panell i clau de signatura
