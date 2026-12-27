@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kasa Fotos · Gràcies per la compra</title>
+  <meta name="description" content="El teu codi de Kasa Fotos." />
+  <!-- Mentre no es ven de veritat, que els cercadors no la mostrin -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#FBF8F2" />
+  <link rel="icon" href="../../img/kasa-apps-64.png" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../../img/kasa-apps-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css?v=20261225b" />
+  <link rel="stylesheet" href="../../fotos/fotos.css" />
+  <meta name="referrer" content="no-referrer" />
+  <script>
+    // Kasa Stats: compta la visita sense cookies (pàgina, d'on ve i dispositiu)
+    (function () {
+      var u = 'https://kasa-stats.kasaapps.workers.dev/h';
+      // ?jo=1 marca aquest navegador com a teu i deixa de comptar-lo (?jo=0 ho desfà)
+      var jo = (location.search.match(/[?&]jo=([01])/) || [])[1];
+      try {
+        if (jo === '1') localStorage.setItem('kasa-jo', '1');
+        if (jo === '0') localStorage.removeItem('kasa-jo');
+      } catch (e) {}
+      if (jo) {
+        history.replaceState(null, '', location.pathname + location.search.replace(/([?&])jo=[01](&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
+        addEventListener('DOMContentLoaded', function () {
+          var t = document.createElement('div');
+          t.textContent = jo === '1' ? 'Aquest navegador ja no compta a Kasa Stats' : 'Aquest navegador torna a comptar a Kasa Stats';
+          t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;padding:10px 16px;border-radius:12px;background:#16181D;color:#fff;font:600 15px Barlow,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.2)';
+          document.body.appendChild(t);
+          setTimeout(function () { t.remove(); }, 3500);
+        });
+      }
+      try { if (localStorage.getItem('kasa-jo')) return; } catch (e) {}
+      function send(p) {
+        try {
+          var d = JSON.stringify({ p: p, r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });
+          if (navigator.sendBeacon) navigator.sendBeacon(u, d); else fetch(u, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+        } catch (e) {}
+      }
+      send(location.pathname);
+      document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="play.google.com"]'); if (a) send('play'); });
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><a class="back" href="../">‹ Kasa Fotos</a><div class="langs" role="group" aria-label="Idioma"><button type="button" data-lang="ca">CA</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div>
+    <div class="hero">
+      <img src="../../img/kasa-fotos-192.png" alt="" width="112" height="112" />
+      <h1 data-es="¡Gracias!" data-en="Thank you!">Gràcies!</h1>
+    </div>
+    <div class="card">
+      <p id="estat" role="status" style="font-weight:600"></p>
+      <div id="cc" hidden>
+        <p id="codi" style="margin-top:14px"></p>
+        <button type="button" class="play big" id="copia"><span data-es="Copiar el código" data-en="Copy the code">Copia el codi</span></button>
+        <p class="legal" style="margin-top:14px;font-size:15px"><span data-es="Guárdalo: sirve para 3 dispositivos y también sale en el recibo que te llega por correo." data-en="Keep it: it works on 3 devices and also appears on the receipt you get by email.">Guarda’l: serveix per a 3 dispositius i també surt al rebut que t’arriba per correu.</span></p>
+      </div>
+      <p class="legal" style="margin-top:14px;font-size:15px"><span data-es="¿Algún problema?" data-en="Any trouble?">Algun problema?</span> <a href="mailto:info@kasaapps.cat">info@kasaapps.cat</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© 2026 Kasa Apps · <a href="../../fotos/privacitat/"><span data-es="Privacidad y condiciones" data-en="Privacy and terms">Privacitat i condicions</span></a></p></div>
+  </footer>
+  <script src="../../fotos/botiga.js"></script>
+</body>
+</html>

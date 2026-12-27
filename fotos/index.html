@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kasa Fotos · Converteix la tauleta en un marc de fotos</title>
+  <meta name="description" content="Kasa Fotos converteix una tauleta Android en un marc digital amb les teves fotos i vídeos. 30 dies de prova i després 4,99 €, un sol pagament." />
+  <!-- Mentre no es ven de veritat, que els cercadors no la mostrin -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#FBF8F2" />
+  <link rel="icon" href="../img/kasa-apps-64.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../img/kasa-apps-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=20261225b" />
+  <link rel="stylesheet" href="../fotos/fotos.css" />
+  <script>
+    // Kasa Stats: compta la visita sense cookies (pàgina, d'on ve i dispositiu)
+    (function () {
+      var u = 'https://kasa-stats.kasaapps.workers.dev/h';
+      // ?jo=1 marca aquest navegador com a teu i deixa de comptar-lo (?jo=0 ho desfà)
+      var jo = (location.search.match(/[?&]jo=([01])/) || [])[1];
+      try {
+        if (jo === '1') localStorage.setItem('kasa-jo', '1');
+        if (jo === '0') localStorage.removeItem('kasa-jo');
+      } catch (e) {}
+      if (jo) {
+        history.replaceState(null, '', location.pathname + location.search.replace(/([?&])jo=[01](&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
+        addEventListener('DOMContentLoaded', function () {
+          var t = document.createElement('div');
+          t.textContent = jo === '1' ? 'Aquest navegador ja no compta a Kasa Stats' : 'Aquest navegador torna a comptar a Kasa Stats';
+          t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;padding:10px 16px;border-radius:12px;background:#16181D;color:#fff;font:600 15px Barlow,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.2)';
+          document.body.appendChild(t);
+          setTimeout(function () { t.remove(); }, 3500);
+        });
+      }
+      try { if (localStorage.getItem('kasa-jo')) return; } catch (e) {}
+      function send(p) {
+        try {
+          var d = JSON.stringify({ p: p, r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });
+          if (navigator.sendBeacon) navigator.sendBeacon(u, d); else fetch(u, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+        } catch (e) {}
+      }
+      send(location.pathname);
+      document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="play.google.com"]'); if (a) send('play'); });
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><a class="back" href="../">‹ Kasa Apps</a><div class="langs" role="group" aria-label="Idioma"><button type="button" data-lang="ca">CA</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div>
+    <div class="hero">
+      <img src="../img/kasa-fotos-192.png" alt="" width="112" height="112" />
+      <h1>Kasa <span>Fotos</span></h1>
+      <p class="sub" data-es="Convierte la tableta en un marco de fotos" data-en="Turn your tablet into a photo frame">Converteix la tauleta en un marc de fotos</p>
+    </div>
+    <img class="marc" src="../img/kasa-fotos-marc.jpg" alt="" width="1040" height="650" />
+    <div class="card">
+      <ul class="feat">
+        <li><b data-es="Nunca la misma foto dos veces" data-en="Never the same photo twice">Mai la mateixa foto dos cops</b><span data-es="Las pasa al azar y no repite ninguna hasta que las has visto todas. También año por año." data-en="It shuffles them and repeats none until you have seen them all. Or goes year by year.">Les passa a l’atzar i no en repeteix cap fins que les has vist totes. També any per any.</span></li>
+        <li><b data-es="Las verticales también lucen" data-en="Portrait photos look good too">Les verticals també llueixen</b><span data-es="El espacio vacío se llena con la misma foto, difuminada." data-en="Empty space is filled with the same photo, blurred.">L’espai buit s’omple amb la mateixa foto, difuminada.</span></li>
+        <li><b data-es="Dónde y cuándo" data-en="Where and when">On i quan</b><span data-es="Muestra el lugar y la fecha de cada foto, con la letra y el tamaño que quieras." data-en="Shows the place and date of each photo, in the font and size you like.">Mostra el lloc i la data de cada foto, amb la lletra i la mida que vulguis.</span></li>
+        <li><b data-es="Se abre y se cierra sola" data-en="Opens and closes by itself">S’obre i es tanca sola</b><span data-es="Elige las horas y olvídate." data-en="Choose the hours and forget about it.">Tria les hores i oblida-te’n.</span></li>
+        <li><b data-es="Fotos y vídeos, sin nube" data-en="Photos and videos, no cloud">Fotos i vídeos, sense núvol</b><span data-es="No salen de tu tableta. La app solo se conecta para comprobar la licencia." data-en="They never leave your tablet. The app only connects to check the licence.">No surten de la teva tauleta. L’app només es connecta per comprovar la llicència.</span></li>
+      </ul>
+    </div>
+    <h2 data-es="Pruébala 30 días" data-en="Try it for 30 days">Prova-la 30 dies</h2>
+    <div class="card">
+      <ol class="steps">
+        <li data-es="Descarga la app en la tableta y abre el archivo." data-en="Download the app on the tablet and open the file.">Baixa l’app a la tauleta i obre l’arxiu.</li>
+        <li data-es="Si Android lo pide, permite instalar apps desde el navegador. Es normal: no viene de Google Play." data-en="If Android asks, allow installing apps from the browser. This is normal: it does not come from Google Play.">Si Android ho demana, permet instal·lar apps des del navegador. És normal: no ve de Google Play.</li>
+        <li data-es="Abre Kasa Fotos con conexión a internet, elige la carpeta y toca Empezar." data-en="Open Kasa Fotos while online, choose the folder and tap Start.">Obre Kasa Fotos amb connexió a internet, tria la carpeta i toca Comença.</li>
+      </ol>
+      <a class="play big" id="baixa" href="kasa-fotos.apk" download><span data-es="Descargar Kasa Fotos" data-en="Download Kasa Fotos">Baixa Kasa Fotos</span></a>
+      <p class="legal" style="margin-top:12px;font-size:14px"><span data-es="Para tabletas con Android 8 o posterior. En catalán, castellano, gallego, euskera e inglés." data-en="For tablets with Android 8 or later. In Catalan, Spanish, Galician, Basque and English.">Per a tauletes amb Android 8 o posterior. En català, castellà, gallec, euskera i anglès.</span></p>
+    </div>
+    <h2 id="compra" data-es="Cómprala" data-en="Buy it">Compra-la</h2>
+    <div class="card">
+      <div class="preu">4,99 €</div>
+      <p data-es="Un solo pago, IVA incluido. Para siempre y hasta 3 dispositivos." data-en="One payment, VAT included. Forever, on up to 3 devices.">Un sol pagament, IVA inclòs. Per sempre i fins a 3 dispositius.</p>
+      <label class="chk"><input type="checkbox" id="ok" /><span data-es="Acepto las condiciones y quiero el código ahora mismo. Entiendo que, una vez lo reciba, puedo perder el derecho de desistimiento de 14 días." data-en="I accept the terms and want the code right away. I understand that once I receive it I may lose the 14-day right of withdrawal.">Accepto les condicions i vull el codi ara mateix. Entenc que, un cop el rebi, puc perdre el dret de desistiment de 14 dies.</span></label>
+      <button type="button" class="play big gold" id="compra-b" disabled><span data-es="Comprar Kasa Fotos" data-en="Buy Kasa Fotos">Compra Kasa Fotos</span></button>
+      <p class="avis" id="avis" role="status"></p>
+      <p class="legal" style="margin-top:12px;font-size:14px"><span data-es="El pago lo gestiona Stripe. Kasa Apps no ve nunca tu tarjeta." data-en="Payment is handled by Stripe. Kasa Apps never sees your card.">El pagament el gestiona Stripe. Kasa Apps no veu mai la teva targeta.</span></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© 2026 Kasa Apps · <a href="../fotos/privacitat/"><span data-es="Privacidad y condiciones" data-en="Privacy and terms">Privacitat i condicions</span></a></p></div>
+  </footer>
+  <script src="../fotos/botiga.js"></script>
+</body>
+</html>

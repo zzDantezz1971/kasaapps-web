@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kasa Fotos · Privacitat i condicions</title>
+  <meta name="description" content="Privacitat i condicions de venda de Kasa Fotos." />
+  <!-- Mentre no es ven de veritat, que els cercadors no la mostrin -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#FBF8F2" />
+  <link rel="icon" href="../../img/kasa-apps-64.png" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../../img/kasa-apps-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css?v=20261225b" />
+  <link rel="stylesheet" href="../../fotos/fotos.css" />
+  <script>
+    // Kasa Stats: compta la visita sense cookies (pàgina, d'on ve i dispositiu)
+    (function () {
+      var u = 'https://kasa-stats.kasaapps.workers.dev/h';
+      // ?jo=1 marca aquest navegador com a teu i deixa de comptar-lo (?jo=0 ho desfà)
+      var jo = (location.search.match(/[?&]jo=([01])/) || [])[1];
+      try {
+        if (jo === '1') localStorage.setItem('kasa-jo', '1');
+        if (jo === '0') localStorage.removeItem('kasa-jo');
+      } catch (e) {}
+      if (jo) {
+        history.replaceState(null, '', location.pathname + location.search.replace(/([?&])jo=[01](&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
+        addEventListener('DOMContentLoaded', function () {
+          var t = document.createElement('div');
+          t.textContent = jo === '1' ? 'Aquest navegador ja no compta a Kasa Stats' : 'Aquest navegador torna a comptar a Kasa Stats';
+          t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;padding:10px 16px;border-radius:12px;background:#16181D;color:#fff;font:600 15px Barlow,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.2)';
+          document.body.appendChild(t);
+          setTimeout(function () { t.remove(); }, 3500);
+        });
+      }
+      try { if (localStorage.getItem('kasa-jo')) return; } catch (e) {}
+      function send(p) {
+        try {
+          var d = JSON.stringify({ p: p, r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });
+          if (navigator.sendBeacon) navigator.sendBeacon(u, d); else fetch(u, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+        } catch (e) {}
+      }
+      send(location.pathname);
+      document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="play.google.com"]'); if (a) send('play'); });
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><a class="back" href="../">‹ Kasa Fotos</a><div class="langs" role="group" aria-label="Idioma"><button type="button" data-lang="ca">CA</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div>
+    <h1 style="font-size:38px;margin:14px 0 18px" data-es="Privacidad y condiciones" data-en="Privacy and terms">Privacitat i condicions</h1>
+    <div class="card txt">
+      <h2 data-es="Quién está detrás" data-en="Who we are">Qui hi ha darrere</h2>
+      <p data-es="Kasa Fotos es una app de Kasa Apps. Contacto: info@kasaapps.cat." data-en="Kasa Fotos is an app by Kasa Apps. Contact: info@kasaapps.cat.">Kasa Fotos és una app de Kasa Apps. Contacte: info@kasaapps.cat.</p>
+      <h2 data-es="Tus fotos" data-en="Your photos">Les teves fotos</h2>
+      <p data-es="La app lee las fotos y los vídeos de la carpeta que eliges, con la fecha y el lugar que guardan, solo para mostrarlos. No se envían a ningún sitio." data-en="The app reads the photos and videos in the folder you choose, with their stored date and place, only to show them. They are not sent anywhere.">L’app llegeix les fotos i els vídeos de la carpeta que tries, amb la data i el lloc que guarden, només per mostrar-los. No s’envien enlloc.</p>
+      <h2 data-es="Qué guardamos" data-en="What we store">Què desem</h2>
+      <p data-es="Un código anónimo del dispositivo, cuándo empezó la prueba y la última conexión. Sirve para que la prueba dure 30 días aunque se reinstale la app, y para saber si está comprada." data-en="An anonymous device code, when the trial started and the last connection. It keeps the trial at 30 days even if the app is reinstalled, and tells whether it has been bought.">Un codi anònim del dispositiu, quan va començar la prova i l’última connexió. Serveix perquè la prova duri 30 dies encara que es reinstal·li l’app, i per saber si està comprada.</p>
+      <p data-es="Si la compras, también el correo que das al pagar y el código de compra. La dirección IP se convierte en una huella que se borra al cabo de un día y solo sirve para frenar abusos." data-en="If you buy it, also the email you give when paying and the purchase code. Your IP address is turned into a fingerprint that is deleted after about a day and only serves to stop abuse.">Si la compres, també el correu que dones en pagar i el codi de compra. L’adreça IP es converteix en una empremta que s’esborra al cap d’un dia i només serveix per frenar abusos.</p>
+      <p data-es="Estos datos están en Cloudflare, en una base de datos en Europa. No se venden ni se usan para publicidad. Para verlos o borrarlos, escríbenos." data-en="This data is kept at Cloudflare, in a database in Europe. It is not sold or used for advertising. To see or delete it, write to us.">Aquestes dades són a Cloudflare, en una base de dades a Europa. No es venen ni es fan servir per a publicitat. Per veure-les o esborrar-les, escriu-nos.</p>
+      <h2 data-es="El pago" data-en="Payment">El pagament</h2>
+      <p data-es="El cobro, la factura y el IVA los gestiona Stripe a través de Link, que consta como vendedor en el recibo. Los datos de la tarjeta los trata Stripe, no nosotros." data-en="Charging, invoicing and VAT are handled by Stripe through Link, which appears as the seller on the receipt. Card details are handled by Stripe, not by us.">El cobrament, la factura i l’IVA els gestiona Stripe a través de Link, que consta com a venedor al rebut. Les dades de la targeta les tracta Stripe, no nosaltres.</p>
+      <h2 data-es="Qué compras" data-en="What you buy">Què compres</h2>
+      <p data-es="Una licencia de uso personal de Kasa Fotos para hasta 3 dispositivos Android, sin cuotas. La prueba de 30 días te permite comprobar antes que funciona bien en tu tableta." data-en="A personal licence for Kasa Fotos on up to 3 Android devices, with no subscription. The 30-day trial lets you check first that it works well on your tablet.">Una llicència d’ús personal de Kasa Fotos per a fins a 3 dispositius Android, sense quotes. La prova de 30 dies et permet comprovar abans que funciona bé a la teva tauleta.</p>
+      <p data-es="Si cambias de tableta, escríbenos y liberamos las antiguas." data-en="If you change tablets, write to us and we will release the old ones.">Si canvies de tauleta, escriu-nos i alliberem les antigues.</p>
+      <h2 data-es="Devoluciones" data-en="Refunds">Devolucions</h2>
+      <p data-es="Si algo no va bien, escríbenos y lo resolvemos. Cuando se devuelve el dinero, el código deja de funcionar. Esto no limita los derechos que tienes por ley como consumidor." data-en="If something goes wrong, write to us and we will sort it out. Once refunded, the code stops working. This does not limit your legal rights as a consumer.">Si alguna cosa no va bé, escriu-nos i ho resolem. Quan es tornen els diners, el codi deixa de funcionar. Això no limita els drets que tens per llei com a consumidor.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© 2026 Kasa Apps · <a href="../../fotos/privacitat/"><span data-es="Privacidad y condiciones" data-en="Privacy and terms">Privacitat i condicions</span></a></p></div>
+  </footer>
+  <script src="../../fotos/botiga.js"></script>
+</body>
+</html>

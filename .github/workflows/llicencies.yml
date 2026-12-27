@@ -37,8 +37,11 @@ jobs:
       - name: Contrasenya del panell i clau de signatura
         env:
           ADMIN_PASSWORD: ${{ secrets.STATS_PASSWORD }}
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
         run: |
           printf '%s' "$ADMIN_PASSWORD" | wrangler secret put ADMIN_PASSWORD
+          # Sense STRIPE_KEY la botiga queda tancada; les proves funcionen igual
+          if [ -n "$STRIPE_KEY" ]; then printf '%s' "$STRIPE_KEY" | wrangler secret put STRIPE_KEY; else echo 'Encara no hi ha STRIPE_KEY'; fi
           wrangler secret list --format json > secrets.json
           if ! grep -q '"SIGN_KEY"' secrets.json; then
             grep -q '"ADMIN_PASSWORD"' secrets.json || { echo "::error::No puc llegir la llista de secrets"; exit 1; }
@@ -50,4 +53,5 @@ jobs:
           for i in 1 2 3 4 5 6 7 8 9 10 11 12; do K=$(curl -sf $U/clau) && break; sleep 5; done
           echo "CLAU_PUBLICA=$K"
           echo "estat sense dades: $(curl -s -o /dev/null -w '%{http_code}' -X POST $U/v1/comprova -d '{}')"
+          curl -s $U/v1/botiga; echo
           test -n "$K"

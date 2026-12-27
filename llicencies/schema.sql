@@ -27,3 +27,14 @@ CREATE TABLE IF NOT EXISTS intents (
   n INTEGER NOT NULL,
   PRIMARY KEY (clau, hora)
 );
+CREATE TABLE IF NOT EXISTS compres (
+  sessio TEXT PRIMARY KEY,    -- identificador del pagament a Stripe
+  codi TEXT NOT NULL,         -- codi que valdrà quan s'hagi pagat
+  app TEXT NOT NULL,
+  dispositiu TEXT NOT NULL,   -- buit si es compra des d'un altre aparell
+  creada INTEGER NOT NULL,
+  estat TEXT NOT NULL,        -- pendent | pagada | caducada | retornada
+  revisada INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS compres_dispositiu ON compres(dispositiu);
+CREATE INDEX IF NOT EXISTS compres_codi ON compres(codi);
