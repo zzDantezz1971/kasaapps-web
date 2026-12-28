@@ -1,0 +1,25 @@
+.langs { display: flex; gap: 6px; margin-left: auto; }
+.langs button { min-height: 40px; min-width: 44px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--sub); font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; }
+.langs button[aria-pressed=true] { background: var(--card); color: var(--fg); border-color: var(--acc); }
+.top { display: flex; align-items: center; margin-top: 14px; }
+.top .back { margin: 0; }
+.marc { display: block; width: 100%; height: auto; border-radius: 10px; border: 10px solid #16181D; box-shadow: 0 14px 34px rgb(60 45 10 / .22); margin: 0 0 20px; }
+.feat { margin: 0; padding: 0; list-style: none; }
+.feat li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; color: var(--sub); }
+.feat li:first-child { border: 0; padding-top: 0; }
+.feat li:last-child { padding-bottom: 0; }
+.feat b { display: block; color: var(--fg); font-size: 17px; }
+.steps { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.45; }
+.steps li + li { margin-top: 8px; }
+.preu { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1; }
+.preu + p { color: var(--sub); font-size: 16px; margin-top: 6px; }
+.big { width: 100%; justify-content: center; border: 0; min-height: 56px; cursor: pointer; margin-top: 16px; }
+.gold { background: var(--acc); color: #1A1304; }
+.big:disabled, .off { opacity: .5; cursor: default; pointer-events: none; }
+.chk { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; font-size: 15px; line-height: 1.4; color: var(--sub); }
+.chk input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--acc); }
+.card .avis { margin-top: 12px; font-size: 16px; font-weight: 600; }
+.card .avis:empty { display: none; }
+#codi, #ja-c { font: 700 clamp(19px, 5.6vw, 28px) ui-monospace, monospace; text-align: center; padding: 16px 8px; border: 2px dashed var(--acc); border-radius: 14px; user-select: all; }
+.txt h2 { margin-top: 22px; } .txt h2:first-child { margin-top: 0; }
+.txt p, .txt li { font-size: 16px; line-height: 1.5; } .txt ul { margin: 8px 0 0; padding-left: 20px; } .txt p + p { margin-top: 10px; }

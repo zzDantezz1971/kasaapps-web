@@ -8,3 +8,5 @@ Web de Kasa Apps: https://kasaapps.cat (GitHub Pages, branca main).
 - `style.css`: els estils de totes les pàgines (colors clars).
 - `kasafit/`: enllaç curt (kasaapps.cat/kasafit) que porta a Kasa Fit a Google Play.
 - `CNAME`: el domini propi.
+- `llicencies/`: Kasa Llicències, el servidor de proves gratuïtes i compres de les apps que es baixen de la web (Worker + D1). El publica `.github/workflows/llicencies.yml` amb els secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` i `STATS_PASSWORD` (la contrasenya del panell; es diu així perquè abans era la de Kasa Stats).
+- `fotos/`: la pàgina de Kasa Fotos (descàrrega, compra, gràcies, privacitat). Encara no s'enllaça des de la portada i té `noindex` fins que es vengui de veritat. El pagament és Stripe Managed Payments: cal el secret `STRIPE_KEY`.

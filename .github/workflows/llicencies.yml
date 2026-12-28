@@ -1,0 +1,79 @@
+# Publica Kasa Llicències (proves i compres de les apps) a Cloudflare Workers + D1.
+# Fa servir els mateixos secrets que Kasa Stats. La clau de signatura es crea sola el primer cop i no surt mai de Cloudflare.
+name: Kasa Llicències (Cloudflare)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['llicencies/**', '.github/workflows/llicencies.yml']
+concurrency: kasa-llicencies
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: llicencies
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i -g wrangler@4.169.1
+      - name: Base de dades D1
+        run: |
+          d1id() { wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const x=a.find(d=>d.name==="kasa-llicencies-ue");process.stdout.write(x?(x.uuid||x.id||""):"")})'; }
+          ID=$(d1id)
+          if [ -z "$ID" ]; then wrangler d1 create kasa-llicencies-ue --location weur; ID=$(d1id); fi
+          if [ -z "$ID" ]; then echo "::error::No s'ha pogut crear la base de dades D1"; exit 1; fi
+          sed -i "s/REPLACE_D1_ID/$ID/" wrangler.toml
+          wrangler d1 execute kasa-llicencies-ue --remote --file schema.sql
+      # Només recomptes, cap dada personal: els registres d'aquest repositori són públics
+      - name: Resum
+        run: |
+          wrangler d1 execute kasa-llicencies-ue --remote --json --command "SELECT (SELECT COUNT(*) FROM dispositius) dispositius, (SELECT COUNT(*) FROM compres WHERE dispositiu<>'') compres_app, (SELECT COUNT(*) FROM compres WHERE dispositiu<>'' AND estat='pagada') pagades_app, (SELECT COUNT(*) FROM compres WHERE dispositiu='') compres_web, (SELECT COUNT(*) FROM compres WHERE dispositiu='' AND estat='pagada') pagades_web, (SELECT COUNT(*) FROM llicencies) llicencies, (SELECT COUNT(*) FROM activacions) activacions" | tr -d '\n ' | grep -oE '"results":\[[^]]*\]' | sed 's/^/RESUM /' || true
+      - name: Publica el worker
+        run: wrangler deploy
+      - name: Contrasenya del panell i clau de signatura
+        env:
+          ADMIN_PASSWORD: ${{ secrets.STATS_PASSWORD }}
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+        run: |
+          printf '%s' "$ADMIN_PASSWORD" | wrangler secret put ADMIN_PASSWORD
+          # Sense STRIPE_KEY la botiga queda tancada; les proves funcionen igual
+          if [ -n "$STRIPE_KEY" ]; then printf '%s' "$STRIPE_KEY" | wrangler secret put STRIPE_KEY; else echo 'Encara no hi ha STRIPE_KEY'; fi
+          wrangler secret list --format json > secrets.json
+          if ! grep -q '"SIGN_KEY"' secrets.json; then
+            grep -q '"ADMIN_PASSWORD"' secrets.json || { echo "::error::No puc llegir la llista de secrets"; exit 1; }
+            node -e 'const{generateKeyPairSync:g}=require("crypto");process.stdout.write(JSON.stringify(g("ec",{namedCurve:"P-256"}).privateKey.export({format:"jwk"})))' | wrangler secret put SIGN_KEY
+          fi
+      - name: Comprovació
+        run: |
+          U=https://kasa-llicencies.kasaapps.workers.dev
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do K=$(curl -sf $U/clau) && break; sleep 5; done
+          echo "CLAU_PUBLICA=$K"
+          echo "estat sense dades: $(curl -s -o /dev/null -w '%{http_code}' -X POST $U/v1/comprova -d '{}')"
+          curl -s $U/v1/botiga; echo
+          test -n "$K"
+      # Només amb una clau de prova: demana un pagament de mentida per saber si el compte de Stripe està a punt
+      - name: Comprova Stripe
+        env:
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+        run: |
+          case "$STRIPE_KEY" in
+            '') echo "STRIPE: falta el secret"; exit 0;;
+            sk_test_*|rk_test_*) ;;
+            sk_live_*|rk_live_*) echo "STRIPE: clau real, no es prova"; exit 0;;
+            *) echo "::error::STRIPE: la clau no té el format esperat"; exit 1;;
+          esac
+          curl -s https://api.stripe.com/v1/checkout/sessions -u "$STRIPE_KEY:" -H 'stripe-version: 2025-03-31.basil' \
+            -d mode=payment -d 'managed_payments[enabled]=true' -d 'line_items[0][quantity]=1' \
+            -d 'line_items[0][price_data][currency]=eur' -d 'line_items[0][price_data][unit_amount]=499' -d 'line_items[0][price_data][tax_behavior]=inclusive' \
+            -d 'line_items[0][price_data][product_data][name]=Prova' -d 'line_items[0][price_data][product_data][tax_code]=txcd_10202000' \
+            --data-urlencode 'success_url=https://kasaapps.cat/fotos/' > s.json
+          node -e 'const j=JSON.parse(require("fs").readFileSync("s.json"));console.log(j.error?"STRIPE ERROR: "+j.error.type+" "+(j.error.code||"")+" "+(j.error.param||"")+" "+j.error.message:"STRIPE BE: "+j.object+" "+j.amount_total+" "+j.currency+" managed="+JSON.stringify(j.managed_payments))'
+          echo "servidor: $(curl -s -X POST https://kasa-llicencies.kasaapps.workers.dev/v1/compra -d '{"app":"fotos"}' | sed -E 's#(https://checkout.stripe.com/).*#\1...#')"
