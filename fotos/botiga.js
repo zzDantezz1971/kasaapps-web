@@ -4,7 +4,7 @@
   /* Idioma: el català és a l'HTML; castellà i anglès, als atributs data-es i data-en */
   var L = 'ca';
   try { L = localStorage.getItem('kasa-idioma') || ''; } catch (e) {}
-  if (!/^(ca|es|en)$/.test(L)) L = (navigator.languages || [navigator.language || 'ca']).map(function (l) { return l.slice(0, 2); }).filter(function (l) { return /^(ca|es|en)$/.test(l); })[0] || (/^(gl|eu)/.test(navigator.language) ? 'es' : 'ca');
+  if (!/^(ca|es|en)$/.test(L)) L = 'ca'; // sempre en català fins que es tria un altre idioma
   var els = [].slice.call(document.querySelectorAll('[data-es]'));
   els.forEach(function (e) { e.dataset.ca = e.textContent; });
   function lang(l) {
