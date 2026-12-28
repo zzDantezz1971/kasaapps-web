@@ -14,6 +14,10 @@
   }
   [].forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { try { localStorage.setItem('kasa-idioma', b.dataset.lang); } catch (e) {} lang(b.dataset.lang); }; });
   lang(L);
+  /* iPhone i iPad (l'iPad es presenta com un Mac amb pantalla tàctil): avís en lloc de la descàrrega */
+  if ($('ios') && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) {
+    $('ios').hidden = false; $('baixa').hidden = true; document.querySelector('.steps').hidden = true;
+  }
   var AVIAT = { ca: 'La descàrrega arriba aviat', es: 'La descarga llega pronto', en: 'Download coming soon' };
   /* Si encara no hi ha l'APK, el botó ho diu en lloc de baixar res */
   if ($('baixa')) fetch('kasa-fotos.apk', { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { var a = $('baixa'); a.removeAttribute('href'); a.classList.add('off'); var sp = a.querySelector('span'); sp.dataset.ca = AVIAT.ca; sp.dataset.es = AVIAT.es; sp.dataset.en = AVIAT.en; sp.textContent = AVIAT[L]; });
