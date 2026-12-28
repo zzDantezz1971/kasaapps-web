@@ -1,1 +1,0 @@
-ALTER TABLE hits ADD COLUMN ua TEXT;

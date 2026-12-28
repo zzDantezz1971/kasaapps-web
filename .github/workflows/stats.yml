@@ -1,62 +1,24 @@
-# Instal·la Kasa Stats (comptador de visites i panell) a Cloudflare Workers + D1.
-# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, STATS_PASSWORD.
-name: Kasa Stats (Cloudflare)
+# Desinstal·la Kasa Stats de Cloudflare: esborra el worker «kasa-stats» i la base de dades D1 «kasa-stats».
+# Es llança una sola vegada a mà; després s'esborra aquest fitxer i els secrets de Cloudflare d'aquest repositori.
+name: Esborra Kasa Stats (Cloudflare)
 on:
   workflow_dispatch:
-    inputs:
-      esborra:
-        description: 'Esborra totes les visites (no es pot desfer)'
-        type: boolean
-        default: false
-  push:
-    branches: [main]
-    paths: ['stats-worker/**', '.github/workflows/stats.yml']
-concurrency: kasa-stats
 jobs:
-  deploy:
+  esborra:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: stats-worker
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Comprova els secrets
-        env:
-          STATS_PASSWORD: ${{ secrets.STATS_PASSWORD }}
-        run: |
-          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID STATS_PASSWORD; do
-            if [ -z "${!v}" ]; then echo "::error::Falta el secret $v"; exit 1; fi
-          done
       - run: npm i -g wrangler@4.169.1
-      - name: Base de dades D1
+      - name: Esborra el worker
+        run: wrangler delete kasa-stats --force || echo 'el worker ja no hi era'
+      - name: Esborra la base de dades D1
         run: |
-          d1id() { wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const x=a.find(d=>d.name==="kasa-stats");process.stdout.write(x?(x.uuid||x.id||""):"")})'; }
-          ID=$(d1id)
-          if [ -z "$ID" ]; then wrangler d1 create kasa-stats; ID=$(d1id); fi
-          if [ -z "$ID" ]; then echo "::error::No s'ha pogut crear la base de dades D1"; exit 1; fi
-          sed -i "s/REPLACE_D1_ID/$ID/" wrangler.toml
-          wrangler d1 execute kasa-stats --remote --file schema.sql
-          wrangler d1 execute kasa-stats --remote --file migrate.sql || echo 'columna ua ja hi era'
-          wrangler d1 execute kasa-stats --remote --file migrate2.sql || echo 'columna net ja hi era'
-          wrangler d1 execute kasa-stats --remote --file migrate3.sql || echo 'columna skip ja hi era'
-          wrangler d1 execute kasa-stats --remote --file migrate4.sql
-          wrangler d1 execute kasa-stats --remote --file migrate5.sql
-      - name: Esborra les visites
-        if: ${{ inputs.esborra }}
-        run: wrangler d1 execute kasa-stats --remote --command "DELETE FROM hits"
-      - name: Publica el worker
+          if wrangler d1 list --json | grep -q '"kasa-stats"'; then wrangler d1 delete kasa-stats --skip-confirmation; else echo 'la base de dades ja no hi era'; fi
+      - name: Comprova
         run: |
-          wrangler deploy 2>&1 | tee deploy.log
-          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
-          echo "Panell: $URL" >> "$GITHUB_STEP_SUMMARY"
-          echo "PANELL=$URL"
-      - name: Contrasenya del panell
-        env:
-          STATS_PASSWORD: ${{ secrets.STATS_PASSWORD }}
-        run: printf '%s' "$STATS_PASSWORD" | wrangler secret put STATS_PASSWORD
+          wrangler d1 list --json | grep -q '"kasa-stats"' && { echo "::error::La base de dades encara hi és"; exit 1; } || echo 'Kasa Stats esborrat'
