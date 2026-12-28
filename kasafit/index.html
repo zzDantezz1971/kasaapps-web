@@ -8,18 +8,7 @@
   <meta http-equiv="refresh" content="1; url=https://play.google.com/store/apps/details?id=cat.exercicisacasa.app" />
   <link rel="canonical" href="https://play.google.com/store/apps/details?id=cat.exercicisacasa.app" />
   <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0A1030; color: #FFFFFF; font: 18px system-ui, sans-serif; } a { color: #8FAEFF; }</style>
-  <script>
-    // compta la visita a Kasa Stats (sense cookies) i després va a Google Play
-    (function () {
-      var jo = false;
-      try { jo = !!localStorage.getItem('kasa-jo'); } catch (e) {}
-      if (!jo) try {
-        var d = JSON.stringify({ p: '/kasafit', r: document.referrer, u: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1] || '' });
-        if (navigator.sendBeacon) navigator.sendBeacon('https://kasa-stats.kasaapps.workers.dev/h', d);
-      } catch (e) {}
-      setTimeout(function () { location.replace('https://play.google.com/store/apps/details?id=cat.exercicisacasa.app'); }, 150);
-    })();
-  </script>
+  <script>location.replace('https://play.google.com/store/apps/details?id=cat.exercicisacasa.app');</script>
 </head>
 <body>
   <p><a href="https://play.google.com/store/apps/details?id=cat.exercicisacasa.app">Obre Kasa Fit a Google Play</a></p>
