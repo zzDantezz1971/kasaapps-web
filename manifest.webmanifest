@@ -25,5 +25,15 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "cat.onesta.app"
+    },
+    {
+      "platform": "play",
+      "id": "cat.kasaapps.fotos"
+    }
   ]
 }

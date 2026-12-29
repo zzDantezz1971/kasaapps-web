@@ -47,6 +47,7 @@
   }
   if (b && window.ReadableStream && window.fetch) b.addEventListener('click', function (e) {
     if (!b.hasAttribute('href')) return;
+    if (b.dataset.ja) return; // ja instal·lada: l'enllaç obre l'app
     e.preventDefault();
     if (baixant) return;
     baixant = true; $('fet').hidden = true; b.classList.add('baixant'); b.setAttribute('aria-busy', 'true'); pas(0);
@@ -68,4 +69,11 @@
       setTimeout(function () { acaba(); $('fet').hidden = false; $('fet').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 700);
     }).catch(function () { acaba(); location.href = 'kasa-fotos.apk'; });
   });
+
+  /* L'app ja hi és instal·lada (Chrome per a Android; l'app ho declara amb asset_statements): el botó la fa obrir */
+  if (b && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (apps) {
+    if (!apps.some(function (a) { return a.id === b.dataset.app; })) return;
+    b.dataset.ja = '1'; b.removeAttribute('download'); b.classList.remove('off'); b.setAttribute('href', b.dataset.obre);
+    diu('Obre l’app', 'Abrir a app', 'Ireki aplikazioa', 'Abrir la app', 'Open the app');
+  }).catch(function () {});
 })();

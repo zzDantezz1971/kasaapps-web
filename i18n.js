@@ -4,6 +4,7 @@
   var M = 'mailto:info@kasaapps.cat?subject=';
   var T = {
     es: {
+      pkObre: 'Abrir la app',
       title: 'Kasa Apps · Apps hechas con cariño, en catalán, gallego y euskera',
       titleFit: 'Kasa Fit · Tu gimnasio en casa, en catalán, gallego y euskera',
       titleInv: 'Kasa Inversió · Próximamente', titlePark: 'Kasa Parking · On està? Recuerda dónde has aparcado',
@@ -43,6 +44,7 @@
       parkDesc: 'Una app para recordar dónde has aparcado el coche, totalmente automática.'
     },
     en: {
+      pkObre: 'Open the app',
       title: 'Kasa Apps · Apps made with care, in Catalan, Galician and Basque',
       titleFit: 'Kasa Fit · Your home gym, in Catalan, Galician and Basque',
       titleInv: 'Kasa Inversió · Coming soon', titlePark: 'Kasa Parking · On està? Remember where you parked',
@@ -82,6 +84,7 @@
       parkDesc: 'An app to remember where you parked your car, fully automatic.'
     },
     gl: {
+      pkObre: 'Abrir a app',
       title: 'Kasa Apps · Apps feitas con agarimo, en galego, catalán e éuscaro',
       titleFit: 'Kasa Fit · O teu ximnasio na casa, en galego, catalán e éuscaro',
       titleInv: 'Kasa Inversió · Proximamente', titlePark: 'Kasa Parking · On està? Lembra onde aparcaches',
@@ -121,6 +124,7 @@
       parkDesc: 'Unha app para lembrar onde aparcaches o coche, totalmente automática e en galego. Axiña a atoparás en Google Play.'
     },
     eu: {
+      pkObre: 'Ireki aplikazioa',
       title: 'Kasa Apps · Arretaz egindako aplikazioak, euskaraz, katalanez eta galegoz',
       titleFit: 'Kasa Fit · Zure gimnasioa etxean, euskaraz, katalanez eta galegoz',
       titleInv: 'Kasa Inversió · Laster', titlePark: 'Kasa Parking · On està? Gogoratu non aparkatu duzun',
@@ -165,7 +169,9 @@
   each('[data-i18n]', function (el) { CA[el.getAttribute('data-i18n')] = el.innerHTML; });
   each('[data-i18n-aria]', function (el) { CA[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
   each('[data-i18n-mail]', function (el) { CA.mail = el.getAttribute('href'); });
+  var ARA = 'ca';
   function apply(lg) {
+    ARA = lg;
     var d = T[lg] || CA;
     each('[data-i18n]', function (el) { var k = el.getAttribute('data-i18n'); el.innerHTML = d[k] || CA[k]; });
     each('[data-i18n-aria]', function (el) { var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', d[k] || CA[k]); });
@@ -173,6 +179,19 @@
     document.documentElement.lang = T[lg] ? lg : 'ca';
     each('.lang button', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === (T[lg] ? lg : 'ca'))); });
   }
+  /* L'app ja hi és instal·lada (Chrome per a Android; l'app ho declara amb asset_statements): el botó la fa obrir */
+  if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (apps) {
+    var ids = apps.map(function (a) { return a.id; });
+    each('[data-app]', function (el) {
+      if (ids.indexOf(el.getAttribute('data-app')) < 0) return;
+      el.setAttribute('href', el.getAttribute('data-obre'));
+      each.call(null, '[data-app="' + el.getAttribute('data-app') + '"] [data-i18n-obre]', function (sp) {
+        if (!CA[sp.getAttribute('data-i18n-obre')]) CA[sp.getAttribute('data-i18n-obre')] = 'Obre l’app';
+        sp.setAttribute('data-i18n', sp.getAttribute('data-i18n-obre'));
+      });
+    });
+    apply(ARA);
+  }).catch(function () {});
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   each('.lang button', function (b) {
