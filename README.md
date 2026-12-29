@@ -12,3 +12,5 @@ Web de Kasa Apps: https://kasaapps.cat (GitHub Pages, branca main).
 - `fotos/dropbox/`: on torna Dropbox en donar permís; obre l'app. L'adreça està registrada a Dropbox: no la canviïs.
 
 - `parking/`: la pàgina de Kasa Parking (On està?). L'APK es baixa d'aquí mateix (`parking/kasa-parking.apk`, amb el progrés al botó, com Kasa Fotos: `baixada.js`). Cada versió nova d'On està?: copiar el `kasa-parking.apk` de la «release» d'`On-esta` a `parking/kasa-parking.apk` (l'avís dins de l'app continua fent servir GitHub).
+
+- Versió de la web: `versio.js` (surt al peu de la portada). Pujar-la a cada canvi publicat. Al costat, el comptador de visites (`nav.js`, un cop per sessió).

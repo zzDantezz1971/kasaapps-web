@@ -37,4 +37,20 @@
       else location.replace(u.href);
     } else { marca(); location.replace(u.href); }
   });
+
+  /* Comptador de visites: suma 1 per visita (un cop per sessió del navegador, sense cookies; Abacus).
+     A la portada, el número surt al peu (#visites), al costat de la versió. */
+  var API = 'https://abacus.jasoncameron.dev/', VIS = 'kasaapps-cat/visites', ja = false;
+  try { ja = sessionStorage.getItem('kasaapps-visita') === '1'; sessionStorage.setItem('kasaapps-visita', '1'); } catch (e) {}
+  var TXV = { ca: ['visita', 'visites'], gl: ['visita', 'visitas'], eu: ['bisita', 'bisita'], es: ['visita', 'visitas'], en: ['visit', 'visits'] }, nv = 0;
+  function pintaV() {
+    var el = document.getElementById('visites'); if (!el || !(nv > 0)) return;
+    var l = document.documentElement.lang, t = TXV[l] || TXV.ca;
+    el.textContent = ' · ' + nv.toLocaleString(l === 'en' ? 'en' : 'es', { useGrouping: 'always' }) + ' ' + t[nv === 1 && l !== 'eu' ? 0 : 1];
+    el.hidden = false;
+  }
+  if (window.fetch && (!ja || document.getElementById('visites')))
+    fetch(API + (ja ? 'get/' : 'hit/') + VIS, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && typeof j.value === 'number') { nv = j.value; pintaV(); } }).catch(function () {});
+  new MutationObserver(pintaV).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

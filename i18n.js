@@ -4,6 +4,7 @@
   var M = 'mailto:info@kasaapps.cat?subject=';
   var T = {
     es: {
+      versio: 'Versión',
       pkFet: '¡Descargada! Ahora, ábrela', pkFet2: 'Toca el aviso de la descarga, o busca «kasa-parking.apk» en la carpeta Descargas.', pkFet3: '¿No la encuentras? Descárgala otra vez',
       pkIos: 'On està? es solo para Android', pkIos2: 'No se puede instalar en un iPhone. Abre esta página desde un móvil Android para descargarla.',
       pkObre: 'Abrir la app',
@@ -46,6 +47,7 @@
       parkDesc: 'Una app para recordar dónde has aparcado el coche, totalmente automática.'
     },
     en: {
+      versio: 'Version',
       pkFet: 'Downloaded! Now open it', pkFet2: 'Tap the download notification, or look for “kasa-parking.apk” in your Downloads folder.', pkFet3: 'Can’t find it? Download it again',
       pkIos: 'On està? is for Android only', pkIos2: 'It cannot be installed on an iPhone. Open this page on an Android phone to download it.',
       pkObre: 'Open the app',
@@ -88,6 +90,7 @@
       parkDesc: 'An app to remember where you parked your car, fully automatic.'
     },
     gl: {
+      versio: 'Versión',
       pkFet: 'Xa está descargada! Agora, ábrea', pkFet2: 'Toca o aviso da descarga, ou busca «kasa-parking.apk» no cartafol Descargas.', pkFet3: 'Non a atopas? Descárgaa outra vez',
       pkIos: 'On està? é só para Android', pkIos2: 'Non se pode instalar nun iPhone. Abre esta páxina desde un móbil Android para descargala.',
       pkObre: 'Abrir a app',
@@ -130,6 +133,7 @@
       parkDesc: 'Unha app para lembrar onde aparcaches o coche, totalmente automática e en galego. Axiña a atoparás en Google Play.'
     },
     eu: {
+      versio: 'Bertsioa',
       pkFet: 'Deskargatuta dago! Orain, ireki', pkFet2: 'Sakatu deskargaren abisua, edo bilatu «kasa-parking.apk» Deskargak karpetan.', pkFet3: 'Ez duzu aurkitzen? Deskargatu berriro',
       pkIos: 'On està? Android-erako soilik da', pkIos2: 'Ezin da iPhone batean instalatu. Ireki orri hau Android mugikor batetik deskargatzeko.',
       pkObre: 'Ireki aplikazioa',
