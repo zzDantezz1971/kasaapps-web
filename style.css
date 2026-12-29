@@ -5,7 +5,7 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: col
 a { color: var(--acc-2); }
 .wrap { width: 100%; max-width: 560px; margin: 0 auto; padding-left: 18px; padding-right: 18px; }
 main { flex: 1; }
-header { padding: 40px 0 22px; text-align: center; }
+header { padding: calc(62px + env(safe-area-inset-top, 0px)) 0 22px; text-align: center; }
 .roof { display: block; width: 64px; height: 32px; margin: 0 auto 6px; color: var(--acc); }
 h1 { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 12vw, 64px); line-height: .95; text-transform: uppercase; }
 h1 span { font-style: italic; color: var(--acc); }
