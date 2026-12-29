@@ -75,3 +75,13 @@ footer p { margin: 0; }
 /* Comptador de descàrregues, en petit sota el botó */
 .comptador { margin: 6px 0 0; color: var(--sub); font-size: 13px; font-weight: 500; }
 .play.big + .comptador { text-align: center; }
+
+/* Baixada de l'APK (baixada.js): Kasa Fotos i Kasa Parking */
+.big:disabled, .off { opacity: .5; cursor: default; pointer-events: none; }
+#ios p + p { margin-top: 6px; color: var(--sub); }
+#ios b { font-size: 19px; }
+#baixa[hidden] { display: none; }
+#baixa.baixant { background: linear-gradient(90deg, var(--acc-2) var(--p, 0%), var(--fg) var(--p, 0%)); font-variant-numeric: tabular-nums; }
+#fet { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--acc); border-radius: 14px; background: var(--card-2); }
+#fet p { font-size: 16px; } #fet p + p { margin-top: 6px; }
+#baixa[hidden] + .comptador { display: none; }

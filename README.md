@@ -10,3 +10,5 @@ Web de Kasa Apps: https://kasaapps.cat (GitHub Pages, branca main).
 - `CNAME`: el domini propi.
 - `fotos/`: la pàgina de Kasa Fotos (descàrrega gratis i privacitat). Només per a Android: en iPhone i iPad surt un avís en lloc de la descàrrega. Si no hi ha `fotos/kasa-fotos.apk`, el botó diu «La descàrrega arriba aviat». Cada versió nova: copiar l'APK de la «release» de `marco-de-fotos` a `fotos/kasa-fotos.apk` i posar el seu número a `fotos/version.json` (`{"code": 23, "v": "1.23"}`): l'app el mira en obrir-se i avisa «Hi ha una versió nova».
 - `fotos/dropbox/`: on torna Dropbox en donar permís; obre l'app. L'adreça està registrada a Dropbox: no la canviïs.
+
+- `parking/`: la pàgina de Kasa Parking (On està?). L'APK es baixa d'aquí mateix (`parking/kasa-parking.apk`, amb el progrés al botó, com Kasa Fotos: `baixada.js`). Cada versió nova d'On està?: copiar el `kasa-parking.apk` de la «release» d'`On-esta` a `parking/kasa-parking.apk` (l'avís dins de l'app continua fent servir GitHub).

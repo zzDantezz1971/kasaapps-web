@@ -1,4 +1,4 @@
-// Pàgines de Kasa Fotos: idioma i descàrrega (l'app és gratis).
+// Pàgines de Kasa Fotos: idioma. La descàrrega és a /baixada.js.
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   /* Idioma: el català és a l'HTML; la resta, als atributs data-gl, data-eu, data-es i data-en.
@@ -29,51 +29,4 @@
       }).catch(function () {});
     }
   }
-  /* iPhone i iPad (l'iPad es presenta com un Mac amb pantalla tàctil): avís en lloc de la descàrrega */
-  if ($('ios') && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) {
-    $('ios').hidden = false; $('baixa').hidden = true; document.querySelector('.steps').hidden = true;
-  }
-  var AVIAT = { ca: 'La descàrrega arriba aviat', gl: 'A descarga chega axiña', eu: 'Deskarga laster', es: 'La descarga llega pronto', en: 'Download coming soon' };
-  /* Si encara no hi ha l'APK, el botó ho diu en lloc de baixar res */
-  if ($('baixa')) fetch('kasa-fotos.apk', { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { var a = $('baixa'); a.removeAttribute('href'); a.classList.add('off'); var sp = a.querySelector('span'); ['ca', 'gl', 'eu', 'es', 'en'].forEach(function (k) { sp.dataset[k] = AVIAT[k]; }); sp.textContent = AVIAT[L]; });
-
-  /* Baixada amb progrés: el botó s'omple. Si falla, es fa la baixada normal de l'enllaç */
-  var b = $('baixa'), tx = b && b.querySelector('span'), baixant = false;
-  function diu(ca, gl, eu, es, en) { tx.dataset.ca = ca; tx.dataset.gl = gl; tx.dataset.eu = eu; tx.dataset.es = es; tx.dataset.en = en; tx.textContent = tx.dataset[L]; }
-  function pas(p) { b.style.setProperty('--p', p + '%'); diu('Baixant… ' + p + ' %', 'Descargando… ' + p + ' %', 'Deskargatzen… % ' + p, 'Descargando… ' + p + ' %', 'Downloading… ' + p + '%'); }
-  function acaba() {
-    baixant = false; b.classList.remove('baixant'); b.removeAttribute('aria-busy');
-    diu('Baixa-la per a Android', 'Descárgaa para Android', 'Deskargatu Android-erako', 'Descargar para Android', 'Download for Android');
-  }
-  if (b && window.ReadableStream && window.fetch) b.addEventListener('click', function (e) {
-    if (!b.hasAttribute('href')) return;
-    if (b.dataset.ja) return; // ja instal·lada: l'enllaç obre l'app
-    e.preventDefault();
-    if (baixant) return;
-    baixant = true; $('fet').hidden = true; b.classList.add('baixant'); b.setAttribute('aria-busy', 'true'); pas(0);
-    fetch('kasa-fotos.apk', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok || !r.body) throw 0;
-      var total = !r.headers.get('content-encoding') && +r.headers.get('content-length') || 1800000, van = 0, trossos = [], lector = r.body.getReader();
-      return (function llegeix() {
-        return lector.read().then(function (x) {
-          if (x.done) return trossos;
-          trossos.push(x.value); van += x.value.length; pas(Math.min(99, Math.floor(van / total * 100)));
-          return llegeix();
-        });
-      })();
-    }).then(function (t) {
-      pas(100);
-      var u = URL.createObjectURL(new Blob(t, { type: 'application/vnd.android.package-archive' })), a = document.createElement('a');
-      a.href = u; a.download = 'kasa-fotos.apk'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
-      setTimeout(function () { acaba(); $('fet').hidden = false; $('fet').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 700);
-    }).catch(function () { acaba(); location.href = 'kasa-fotos.apk'; });
-  });
-
-  /* L'app ja hi és instal·lada (Chrome per a Android; l'app ho declara amb asset_statements): el botó la fa obrir */
-  if (b && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (apps) {
-    if (!apps.some(function (a) { return a.id === b.dataset.app; })) return;
-    b.dataset.ja = '1'; b.removeAttribute('download'); b.classList.remove('off'); b.setAttribute('href', b.dataset.obre);
-    diu('Obre l’app', 'Abrir a app', 'Ireki aplikazioa', 'Abrir la app', 'Open the app');
-  }).catch(function () {});
 })();
