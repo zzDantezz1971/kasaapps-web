@@ -8,4 +8,5 @@ Web de Kasa Apps: https://kasaapps.cat (GitHub Pages, branca main).
 - `style.css`: els estils de totes les pàgines (colors clars).
 - `kasafit/`: enllaç curt (kasaapps.cat/kasafit) que porta a Kasa Fit a Google Play.
 - `CNAME`: el domini propi.
-- `fotos/`: la pàgina de Kasa Fotos (descàrrega gratis i privacitat). Encara no s'enllaça des de la portada i té `noindex`. Si no hi ha `fotos/kasa-fotos.apk`, el botó diu «La descàrrega arriba aviat».
+- `fotos/`: la pàgina de Kasa Fotos (descàrrega gratis i privacitat). Només per a Android: en iPhone i iPad surt un avís en lloc de la descàrrega. Si no hi ha `fotos/kasa-fotos.apk`, el botó diu «La descàrrega arriba aviat».
+- `fotos/dropbox/`: on torna Dropbox en donar permís; obre l'app. L'adreça està registrada a Dropbox: no la canviïs.
