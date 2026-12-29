@@ -2,17 +2,17 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   /* Idioma: el català és a l'HTML; la resta, als atributs data-gl, data-eu, data-es i data-en.
-     Ordre: el triat aquí → el triat a la resta de kasaapps.cat → regió des d'on es connecta (GeoJS, sense cookies) → català */
+     El mateix idioma que a tot kasaapps.cat (kasaapps-lang). Ordre: el triat → regió des d'on es connecta (GeoJS, sense cookies) → català */
   var LL = /^(ca|gl|eu|es|en)$/, L = 'ca';
-  function desat() { try { return localStorage.getItem('kasa-idioma') || localStorage.getItem('kasaapps-lang') || ''; } catch (e) { return ''; } }
+  function desat() { try { return localStorage.getItem('kasaapps-lang') || ''; } catch (e) { return ''; } }
   var els = [].slice.call(document.querySelectorAll('[data-es]'));
   els.forEach(function (e) { e.dataset.ca = e.textContent; });
   function lang(l) {
     L = l; document.documentElement.lang = l;
     els.forEach(function (e) { e.textContent = e.dataset[l] || e.dataset.ca; });
-    [].forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
   }
-  [].forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { try { localStorage.setItem('kasa-idioma', b.dataset.lang); } catch (e) {} lang(b.dataset.lang); }; });
+  [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.onclick = function () { try { localStorage.setItem('kasaapps-lang', b.dataset.l); } catch (e) {} lang(b.dataset.l); }; });
   var q = (location.search.match(/[?&]lang=(ca|gl|eu|es|en)/) || [])[1], d = q || desat();
   lang(LL.test(d) ? d : 'ca');
   if (!LL.test(d)) {

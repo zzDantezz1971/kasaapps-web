@@ -1,8 +1,86 @@
-/* Idioma de la web: català (al HTML), gallec i basc.
+/* Idioma de la web: català (al HTML), gallec, basc, castellà i anglès.
    Ordre: el que hagi triat el visitant (desat) → regió des d'on es connecta (GeoJS, sense cookies) → català. */
 (function () {
   var M = 'mailto:info@kasaapps.cat?subject=';
   var T = {
+    es: {
+      title: 'Kasa Apps · Apps hechas con cariño, en catalán, gallego y euskera',
+      titleFit: 'Kasa Fit · Tu gimnasio en casa, en catalán, gallego y euskera',
+      titleInv: 'Kasa Inversió · Próximamente', titlePark: 'Kasa Parking · On està? Recuerda dónde has aparcado',
+      tagline: 'Apps hechas con cariño, en catalán, gallego y euskera', nav: 'Nuestras apps',
+      fitSub: 'Tu gimnasio en casa, en catalán, gallego y euskera',
+      invSub: 'Gestiona tu cartera de inversión',
+      parkSub: 'On està? Recuerda dónde has aparcado', parkSub2: 'On està? Recuerda dónde has aparcado el coche',
+      soon: 'Próximamente', stampIOS: 'Pronto en la App Store',
+      fotosSub: 'La tableta o el móvil, un marco de fotos', onlyAndroid: 'Solo para Android', platFit: 'Android · Pronto en iPhone',
+      talkH: '¿Hablamos?',
+      talkIntro: 'Hago las apps escuchando a quien las usa. <b>Escríbeme</b> por cualquiera de estos motivos:',
+      why1: '<b>Has encontrado un error</b>Cuéntame qué ha pasado, en qué app y con qué móvil. Si puedes, adjunta una captura de pantalla.',
+      why2: '<b>Tienes una idea de mejora</b>Algo que echas en falta, una opción que te iría bien, un texto que no se entiende…',
+      why3: '<b>Quieres una app a medida</b>¿Tienes una idea de app (para ti, tu entidad o tu negocio)? Cuéntamela y hablamos.',
+      write: 'Escríbeme',
+      mail: M + encodeURIComponent('Kasa Apps: sugerencia') + '&body=' + encodeURIComponent('Cuéntamelo aquí:\n'),
+      talkLegal: 'Se abrirá tu correo con un mensaje preparado. Si no se abre, escribe a <a href="mailto:info@kasaapps.cat">info@kasaapps.cat</a>. Leo todos los mensajes y respondo lo antes que puedo. Solo uso tu correo para contestarte.',
+      geo: 'El idioma se elige según la región desde la que te conectas, sin cookies. Puedes cambiarlo arriba.',
+      fitTags: 'Gratis · Voces en catalán, gallego y euskera · Sin anuncios · Sin registros',
+      fitDesc: 'Ejercicios guiados en 3D, con cuenta atrás y avisos por voz en catalán, gallego y euskera. Con material o sin él, por tiempo o por repeticiones, con historial, reloj y medallas.',
+      fitPlay: 'Descarga Kasa Fit en Google Play', privacy: 'Política de privacidad',
+      press: 'Hablan de nosotros', pressSrc: 'Ràdio Maricel · Sitges · Diciembre 2026', pressGo: 'Escucha la entrevista (en catalán) →',
+      invDesc: 'Una app pensada para pequeños inversores. Pronto la encontrarás en Google Play.',
+      parkTags: 'Gratis · Voces en catalán, gallego y euskera · Sin anuncios · Sin registros',
+      pk1t: 'O guárdala tú con un toque', pk1: 'El coche o la moto, con una nota y una foto si quieres.',
+      pk2t: 'Vuelve a pie', pk2: 'Mapa y ruta a pie hasta el vehículo, con voz en catalán, gallego y euskera.',
+      pk3t: 'Guarda y borra la posición sola', pk3: 'Una vez configurada con el Bluetooth del coche o Android Auto (por cable o inalámbrico), guarda dónde has aparcado cuando bajas y lo borra cuando vuelves a subir. Sin tocar nada y aunque la app esté cerrada.',
+      pk4t: 'Zona de pago', pk4: 'Te avisa antes de que se acabe el tiempo, aunque tengas la app cerrada.',
+      pk5t: 'Desde la pantalla de inicio', pk5: 'Con el widget, guarda la posición o ve hasta el vehículo sin abrir la app.',
+      parkH: 'Descárgala gratis',
+      pkSt1: 'Descarga la app en el móvil y abre el archivo.',
+      pkSt2: 'Si Android lo pide, permite instalar apps desde el navegador. Es normal: no viene de Google Play.',
+      pkSt3: 'Abre On està? y sigue la guía rápida.',
+      pkBtn: 'Descargar para Android',
+      pkNota: 'Para móviles con Android 7 o posterior: no funciona en iPhone. En catalán, euskera, gallego, castellano e inglés. Gratis, sin anuncios, sin cuentas y sin pagos.',
+      pkPriv: 'Privacidad: las posiciones solo se guardan en tu móvil. Para saber la dirección y la ruta a pie se consulta OpenStreetMap, sin enviar nada más.',
+      parkDesc: 'Una app para recordar dónde has aparcado el coche, totalmente automática.'
+    },
+    en: {
+      title: 'Kasa Apps · Apps made with care, in Catalan, Galician and Basque',
+      titleFit: 'Kasa Fit · Your home gym, in Catalan, Galician and Basque',
+      titleInv: 'Kasa Inversió · Coming soon', titlePark: 'Kasa Parking · On està? Remember where you parked',
+      tagline: 'Apps made with care, in Catalan, Galician and Basque', nav: 'Our apps',
+      fitSub: 'Your home gym, in Catalan, Galician and Basque',
+      invSub: 'Manage your investment portfolio',
+      parkSub: 'On està? Remember where you parked', parkSub2: 'On està? Remember where you parked your car',
+      soon: 'Coming soon', stampIOS: 'Soon on the App Store',
+      fotosSub: 'Your tablet or phone, a photo frame', onlyAndroid: 'Android only', platFit: 'Android · Soon on iPhone',
+      talkH: 'Shall we talk?',
+      talkIntro: 'I make these apps by listening to the people who use them. <b>Write to me</b> for any of these reasons:',
+      why1: '<b>You found a bug</b>Tell me what happened, in which app and on which phone. If you can, attach a screenshot.',
+      why2: '<b>You have an idea</b>Something you miss, an option that would help you, a text that is hard to understand…',
+      why3: '<b>You want a custom app</b>Do you have an idea for an app (for you, your organisation or your business)? Tell me and we will talk.',
+      write: 'Write to me',
+      mail: M + encodeURIComponent('Kasa Apps: suggestion') + '&body=' + encodeURIComponent('Tell me here:\n'),
+      talkLegal: 'Your email app will open with a message ready. If it does not, write to <a href="mailto:info@kasaapps.cat">info@kasaapps.cat</a>. I read every message and reply as soon as I can. I only use your address to answer you.',
+      geo: 'The language is chosen from the region you connect from, without cookies. You can change it above.',
+      fitTags: 'Free · Voices in Catalan, Galician and Basque · No ads · No sign-up',
+      fitDesc: 'Guided 3D exercises, with countdown and voice prompts in Catalan, Galician and Basque. With or without equipment, by time or by reps, with history, a clock and medals.',
+      fitPlay: 'Get Kasa Fit on Google Play', privacy: 'Privacy policy',
+      press: 'In the press', pressSrc: 'Ràdio Maricel · Sitges · December 2026', pressGo: 'Listen to the interview (in Catalan) →',
+      invDesc: 'An app designed for small investors. Coming soon to Google Play.',
+      parkTags: 'Free · Voices in Catalan, Galician and Basque · No ads · No sign-up',
+      pk1t: 'Or save it yourself with one tap', pk1: 'Car or motorbike, with a note and a photo if you like.',
+      pk2t: 'Walk back', pk2: 'Map and walking route to your vehicle, with voice in Catalan, Galician and Basque.',
+      pk3t: 'Saves and clears the spot by itself', pk3: 'Once set up with your car’s Bluetooth or Android Auto (wired or wireless), it saves where you parked when you get out and clears it when you get back in. Without touching anything, even with the app closed.',
+      pk4t: 'Paid parking', pk4: 'It warns you before your time runs out, even with the app closed.',
+      pk5t: 'From the home screen', pk5: 'With the widget, save the spot or head to your vehicle without opening the app.',
+      parkH: 'Get it free',
+      pkSt1: 'Download the app on your phone and open the file.',
+      pkSt2: 'If Android asks, allow installing apps from the browser. This is normal: it does not come from Google Play.',
+      pkSt3: 'Open On està? and follow the quick guide.',
+      pkBtn: 'Download for Android',
+      pkNota: 'For phones with Android 7 or later: it does not work on iPhone. In Catalan, Basque, Galician, Spanish and English. Free, no ads, no accounts and no payments.',
+      pkPriv: 'Privacy: your spots are only stored on your phone. OpenStreetMap is used to find the address and the walking route, and nothing else is sent.',
+      parkDesc: 'An app to remember where you parked your car, fully automatic.'
+    },
     gl: {
       title: 'Kasa Apps · Apps feitas con agarimo, en galego, catalán e éuscaro',
       titleFit: 'Kasa Fit · O teu ximnasio na casa, en galego, catalán e éuscaro',
@@ -101,7 +179,7 @@
     b.addEventListener('click', function () { var l = b.getAttribute('data-l'); set(l); apply(l); });
   });
   // Força un idioma per provar: ?lang=gl
-  var q = (location.search.match(/[?&]lang=(ca|gl|eu)/) || [])[1];
+  var q = (location.search.match(/[?&]lang=(ca|gl|eu|es|en)/) || [])[1];
   var saved = q || get();
   if (saved) { apply(saved); return; }
   apply('ca');

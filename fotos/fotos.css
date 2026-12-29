@@ -1,6 +1,3 @@
-.langs { display: flex; gap: 6px; margin-left: auto; }
-.langs button { min-height: 40px; min-width: 44px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--sub); font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; }
-.langs button[aria-pressed=true] { background: var(--card); color: var(--fg); border-color: var(--acc); }
 .top { display: flex; align-items: center; margin-top: 14px; }
 .top .back { margin: 0; }
 .marc { display: block; width: 100%; height: auto; border-radius: 10px; border: 10px solid #16181D; box-shadow: 0 14px 34px rgb(60 45 10 / .22); margin: 0 0 20px; }
