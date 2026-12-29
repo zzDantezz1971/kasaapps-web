@@ -33,7 +33,8 @@
     if (aqui) { if (!esHome(u.pathname)) marca(); return; } // portada → app: normal
     e.preventDefault();
     if (esHome(u.pathname)) {
-      if ((history.state || {}).kaHome) history.back();
+      var ref = ''; try { ref = document.referrer ? new URL(document.referrer).origin + '|' + new URL(document.referrer).pathname : ''; } catch (x) {}
+      if ((history.state || {}).kaHome || (ref.split('|')[0] === location.origin && esHome(ref.split('|')[1]) && history.length > 1)) history.back();
       else location.replace(u.href);
     } else { marca(); location.replace(u.href); }
   });
