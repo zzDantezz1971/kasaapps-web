@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title data-i18n="titlePark">Kasa Parking · Properament</title>
-  <meta name="description" content="Kasa Parking: on està? Recorda on has aparcat el cotxe, de manera automàtica i en català. Properament." />
+  <title data-i18n="titlePark">Kasa Parking · On està? Recorda on has aparcat</title>
+  <meta name="description" content="Kasa Parking (On està?): recorda on has aparcat el cotxe o la moto i torna-hi a peu, amb veu en català, gallec i basc. Gratis, per a Android." />
   <meta name="theme-color" content="#FBF8F2" />
   <link rel="canonical" href="https://kasaapps.cat/parking/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kasa Apps" />
-  <meta property="og:title" content="Kasa Parking · Properament" />
-  <meta property="og:description" content="Kasa Parking: on està? Recorda on has aparcat el cotxe, de manera automàtica i en català. Properament." />
+  <meta property="og:title" content="Kasa Parking · On està? Recorda on has aparcat" />
+  <meta property="og:description" content="Recorda on has aparcat el cotxe o la moto i torna-hi a peu, amb veu en català, gallec i basc. Gratis, per a Android." />
   <meta property="og:image" content="https://kasaapps.cat/img/kasa-fit-og.jpg" />
   <meta property="og:url" content="https://kasaapps.cat/parking/" />
   <link rel="icon" href="../img/kasa-apps-64.png" />
@@ -20,19 +20,50 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css?v=20261225b" />
+  <style>
+    .feat { margin: 0; padding: 0; list-style: none; }
+    .feat li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; color: var(--sub); }
+    .feat li:first-child { border: 0; padding-top: 0; }
+    .feat li:last-child { padding-bottom: 0; }
+    .feat b { display: block; color: var(--fg); font-size: 17px; }
+    .steps { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.45; }
+    .steps li + li { margin-top: 8px; }
+    .big { width: 100%; justify-content: center; min-height: 56px; margin-top: 16px; }
+    .nota { margin-top: 12px; font-size: 14px; color: var(--sub); line-height: 1.45; }
+    .nota + .nota { margin-top: 8px; }
+    h2 { margin-top: 26px; }
+  </style>
 </head>
 <body>
   <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="gl">GL</button><button type="button" data-l="eu">EU</button></div>
   <main class="wrap">
     <a class="back" href="../">‹ Kasa Apps</a>
-    <div class="hero coming-h">
+    <div class="hero">
       <img src="../img/kasa-parking-192.png" alt="Icona de Kasa Parking" width="112" height="112" />
       <h1>Kasa <span>Parking</span></h1>
       <p class="sub" data-i18n="parkSub2">On està? Recorda on has aparcat el cotxe</p>
+      <p class="tags" data-i18n="parkTags">Gratis · Veus en català, gallec i basc · Sense anuncis · Sense registres</p>
     </div>
-    <div class="card soonbox">
-      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="soon">Properament</span></span>
-      <p data-i18n="parkDesc">Una app per recordar on has aparcat el cotxe, totalment automatitzada i en català. Aviat la trobaràs a Google Play.</p>
+    <div class="card st">
+      <span class="stamp" data-i18n="onlyAndroid">Només per a Android</span>
+      <ul class="feat">
+        <li><b data-i18n="pk1t">Desa on has aparcat amb un toc</b><span data-i18n="pk1">El cotxe o la moto, amb una nota i una foto si vols.</span></li>
+        <li><b data-i18n="pk2t">Torna-hi a peu</b><span data-i18n="pk2">Mapa i ruta a peu fins al vehicle, amb veu en català, gallec i basc.</span></li>
+        <li><b data-i18n="pk3t">Ho fa tota sola</b><span data-i18n="pk3">Amb el Bluetooth del cotxe, desa la posició quan en baixes i l’esborra quan hi tornes a pujar.</span></li>
+        <li><b data-i18n="pk4t">Zona de pagament</b><span data-i18n="pk4">T’avisa abans que s’acabi el temps, encara que tinguis l’app tancada.</span></li>
+        <li><b data-i18n="pk5t">Des de la pantalla d’inici</b><span data-i18n="pk5">Amb el widget, desa la posició o vés fins al vehicle sense obrir l’app.</span></li>
+      </ul>
+    </div>
+    <h2 data-i18n="parkH">Baixa-la gratis</h2>
+    <div class="card">
+      <ol class="steps">
+        <li data-i18n="pkSt1">Baixa l’app al mòbil i obre l’arxiu.</li>
+        <li data-i18n="pkSt2">Si Android ho demana, permet instal·lar apps des del navegador. És normal: no ve de Google Play.</li>
+        <li data-i18n="pkSt3">Obre On està? i segueix la guia ràpida.</li>
+      </ol>
+      <a class="play big" href="https://github.com/zzDantezz1971/On-esta/releases/latest/download/kasa-parking.apk"><span data-i18n="pkBtn">Baixa-la per a Android</span></a>
+      <p class="nota" data-i18n="pkNota">Per a mòbils amb Android 7 o posterior: no funciona en iPhone. En català, euskara, galego, castellà i anglès. Gratis, sense anuncis, sense comptes i sense pagaments.</p>
+      <p class="nota" data-i18n="pkPriv">Privacitat: les posicions només es desen al teu mòbil. Per saber l’adreça i la ruta a peu es consulta OpenStreetMap, sense enviar res més.</p>
     </div>
   </main>
 

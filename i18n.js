@@ -6,7 +6,7 @@
     gl: {
       title: 'Kasa Apps · Apps feitas con agarimo, en galego, catalán e éuscaro',
       titleFit: 'Kasa Fit · O teu ximnasio na casa, en galego, catalán e éuscaro',
-      titleInv: 'Kasa Inversió · Proximamente', titlePark: 'Kasa Parking · Proximamente',
+      titleInv: 'Kasa Inversió · Proximamente', titlePark: 'Kasa Parking · On està? Lembra onde aparcaches',
       tagline: 'Apps feitas con agarimo, en galego, catalán e éuscaro', nav: 'As nosas apps',
       fitSub: 'O teu ximnasio na casa, en galego, catalán e éuscaro',
       invSub: 'Xestiona a túa carteira de investimento',
@@ -27,12 +27,25 @@
       fitPlay: 'Descarga Kasa Fit en Google Play', privacy: 'Política de privacidade',
       press: 'Falan de nós', pressSrc: 'Ràdio Maricel · Sitges · Decembro 2026', pressGo: 'Escoita a entrevista (en catalán) →',
       invDesc: 'Unha app pensada para pequenos investidores. Axiña a atoparás en Google Play.',
+      parkTags: 'Gratis · Voces en galego, catalán e éuscaro · Sen anuncios · Sen rexistros',
+      pk1t: 'Garda onde aparcaches cun toque', pk1: 'O coche ou a moto, cunha nota e unha foto se queres.',
+      pk2t: 'Volve a pé', pk2: 'Mapa e ruta a pé ata o vehículo, con voz en galego, catalán e éuscaro.',
+      pk3t: 'Faino soa', pk3: 'Co Bluetooth do coche, garda a posición cando baixas e bórraa cando volves subir.',
+      pk4t: 'Zona de pagamento', pk4: 'Avísate antes de que se acabe o tempo, aínda que teñas a app pechada.',
+      pk5t: 'Desde a pantalla de inicio', pk5: 'Co widget, garda a posición ou vai ata o vehículo sen abrir a app.',
+      parkH: 'Descárgaa de balde',
+      pkSt1: 'Descarga a app no móbil e abre o arquivo.',
+      pkSt2: 'Se Android o pide, permite instalar apps desde o navegador. É normal: non vén de Google Play.',
+      pkSt3: 'Abre On està? e segue a guía rápida.',
+      pkBtn: 'Descárgaa para Android',
+      pkNota: 'Para móbiles con Android 7 ou posterior: non funciona en iPhone. En catalán, éuscaro, galego, castelán e inglés. De balde, sen anuncios, sen contas e sen pagamentos.',
+      pkPriv: 'Privacidade: as posicións só se gardan no teu móbil. Para saber o enderezo e a ruta a pé conséltase OpenStreetMap, sen enviar nada máis.',
       parkDesc: 'Unha app para lembrar onde aparcaches o coche, totalmente automática e en galego. Axiña a atoparás en Google Play.'
     },
     eu: {
       title: 'Kasa Apps · Arretaz egindako aplikazioak, euskaraz, katalanez eta galegoz',
       titleFit: 'Kasa Fit · Zure gimnasioa etxean, euskaraz, katalanez eta galegoz',
-      titleInv: 'Kasa Inversió · Laster', titlePark: 'Kasa Parking · Laster',
+      titleInv: 'Kasa Inversió · Laster', titlePark: 'Kasa Parking · On està? Gogoratu non aparkatu duzun',
       tagline: 'Arretaz egindako aplikazioak, euskaraz, katalanez eta galegoz', nav: 'Gure aplikazioak',
       fitSub: 'Zure gimnasioa etxean, euskaraz, katalanez eta galegoz',
       invSub: 'Kudeatu zure inbertsio-zorroa',
@@ -53,7 +66,20 @@
       fitPlay: 'Deskargatu Kasa Fit Google Playn', privacy: 'Pribatutasun-politika',
       press: 'Gutaz ari dira', pressSrc: 'Ràdio Maricel · Sitges · 2026ko abendua', pressGo: 'Entzun elkarrizketa (katalanez) →',
       invDesc: 'Inbertitzaile txikientzat pentsatutako aplikazioa. Laster aurkituko duzu Google Playn.',
-      parkDesc: 'Autoa non aparkatu duzun gogoratzeko aplikazioa, guztiz automatikoa eta euskaraz. Laster aurkituko duzu Google Playn.'
+      parkDesc: 'Autoa non aparkatu duzun gogoratzeko aplikazioa, guztiz automatikoa eta euskaraz. Laster aurkituko duzu Google Playn.',
+      parkTags: 'Doan · Ahotsak euskaraz, katalanez eta galegoz · Iragarkirik gabe · Erregistrorik gabe',
+      pk1t: 'Gorde non aparkatu duzun ukitu batekin', pk1: 'Autoa edo motoa, ohar eta argazki batekin nahi baduzu.',
+      pk2t: 'Itzuli oinez', pk2: 'Mapa eta oinezko ibilbidea ibilgailuraino, ahotsarekin euskaraz, katalanez eta galegoz.',
+      pk3t: 'Berak egiten du', pk3: 'Autoaren Bluetootharekin, kokapena gordetzen du jaistean eta ezabatu egiten du berriro igotzean.',
+      pk4t: 'Ordainpeko gunea', pk4: 'Denbora amaitu aurretik abisatzen dizu, aplikazioa itxita izan arren.',
+      pk5t: 'Hasierako pantailatik', pk5: 'Widgetarekin, gorde kokapena edo joan ibilgailuraino aplikazioa ireki gabe.',
+      parkH: 'Deskargatu doan',
+      pkSt1: 'Deskargatu aplikazioa mugikorrean eta ireki fitxategia.',
+      pkSt2: 'Androidek eskatzen badu, baimendu nabigatzailetik aplikazioak instalatzea. Normala da: ez dator Google Playtik.',
+      pkSt3: 'Ireki On està? eta jarraitu gida azkarrari.',
+      pkBtn: 'Deskargatu Androiderako',
+      pkNota: 'Android 7 edo berriagoa duten mugikorretarako: ez du iPhonean funtzionatzen. Katalanez, euskaraz, galegoz, gaztelaniaz eta ingelesez. Doan, iragarkirik, konturik eta ordainketarik gabe.',
+      pkPriv: 'Pribatutasuna: kokapenak zure mugikorrean bakarrik gordetzen dira. Helbidea eta oinezko ibilbidea jakiteko OpenStreetMap kontsultatzen da, beste ezer bidali gabe.'
     }
   };
   var CA = {}, KEY = 'kasaapps-lang';
