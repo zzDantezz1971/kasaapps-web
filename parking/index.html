@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261229b" />
+  <link rel="stylesheet" href="../style.css?v=20261229c" />
   <style>
     .feat { margin: 0; padding: 0; list-style: none; }
     .feat li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; color: var(--sub); }
@@ -61,7 +61,8 @@
         <li data-i18n="pkSt2">Si Android ho demana, permet instal·lar apps des del navegador. És normal: no ve de Google Play.</li>
         <li data-i18n="pkSt3">Obre On està? i segueix la guia ràpida.</li>
       </ol>
-      <a class="play big" data-app="cat.onesta.app" data-obre="intent://obre#Intent;scheme=kasaparking;package=cat.onesta.app;end" href="https://github.com/zzDantezz1971/On-esta/releases/latest/download/kasa-parking.apk"><span data-i18n="pkBtn" data-i18n-obre="pkObre">Baixa-la per a Android</span></a>
+      <a class="play big" data-app="cat.onesta.app" data-compta="parking-apk" data-obre="intent://obre#Intent;scheme=kasaparking;package=cat.onesta.app;end" href="https://github.com/zzDantezz1971/On-esta/releases/latest/download/kasa-parking.apk"><span data-i18n="pkBtn" data-i18n-obre="pkObre">Baixa-la per a Android</span></a>
+      <p class="comptador" data-comptador="parking-apk" hidden></p>
       <p class="nota" data-i18n="pkNota">Per a mòbils amb Android 7 o posterior: no funciona en iPhone. En català, euskara, galego, castellà i anglès. Gratis, sense anuncis, sense comptes i sense pagaments.</p>
       <p class="nota" data-i18n="pkPriv">Privacitat: les posicions només es desen al teu mòbil. Per saber l’adreça i la ruta a peu es consulta OpenStreetMap, sense enviar res més.</p>
     </div>
@@ -71,5 +72,6 @@
     <div class="wrap"><p>© 2026 Kasa Apps</p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
   <script src="../i18n.js?v=20261229c"></script>
+  <script src="../comptador.js?v=1"></script>
 </body>
 </html>

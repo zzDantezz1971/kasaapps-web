@@ -71,3 +71,7 @@ body { position: relative; }
 footer .geo { margin-top: 6px; font-size: 12px; opacity: .85; }
 footer { padding: 16px 0 calc(18px + env(safe-area-inset-bottom, 0px)); color: var(--sub); font-size: 13px; text-align: center; }
 footer p { margin: 0; }
+
+/* Comptador de descàrregues, en petit sota el botó */
+.comptador { margin: 6px 0 0; color: var(--sub); font-size: 13px; font-weight: 500; }
+.play.big + .comptador { text-align: center; }

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261229b" />
+  <link rel="stylesheet" href="../style.css?v=20261229c" />
   <link rel="stylesheet" href="../fotos/fotos.css?v=20261229b" />
 </head>
 <body>
@@ -46,11 +46,12 @@
         <li data-es="Si Android lo pide, permite instalar apps desde el navegador. Es normal: no viene de Google Play." data-en="If Android asks, allow installing apps from the browser. This is normal: it does not come from Google Play." data-gl="Se Android o pide, permite instalar apps desde o navegador. É normal: non vén de Google Play." data-eu="Androidek eskatzen badu, baimendu nabigatzailetik aplikazioak instalatzea. Normala da: ez dator Google Playtik.">Si Android ho demana, permet instal·lar apps des del navegador. És normal: no ve de Google Play.</li>
         <li data-es="Abre Kasa Fotos, elige la carpeta y toca Empezar." data-en="Open Kasa Fotos, choose the folder and tap Start." data-gl="Abre Kasa Fotos, escolle o cartafol e toca Comezar." data-eu="Ireki Kasa Fotos, aukeratu karpeta eta sakatu Hasi.">Obre Kasa Fotos, tria la carpeta i toca Comença.</li>
       </ol>
-      <a class="play big" id="baixa" data-app="cat.kasaapps.fotos" data-obre="intent://obre#Intent;scheme=kasafotos;package=cat.kasaapps.fotos;end" href="kasa-fotos.apk" download><span data-es="Descargar para Android" data-en="Download for Android" data-gl="Descárgaa para Android" data-eu="Deskargatu Android-erako">Baixa-la per a Android</span></a>
+      <a class="play big" id="baixa" data-compta="fotos-apk" data-app="cat.kasaapps.fotos" data-obre="intent://obre#Intent;scheme=kasafotos;package=cat.kasaapps.fotos;end" href="kasa-fotos.apk" download><span data-es="Descargar para Android" data-en="Download for Android" data-gl="Descárgaa para Android" data-eu="Deskargatu Android-erako">Baixa-la per a Android</span></a>
+      <p class="comptador" data-comptador="fotos-apk" hidden></p>
       <div id="fet" role="status" hidden>
         <p><b data-es="¡Descargada! Ahora, ábrela" data-en="Downloaded! Now open it" data-gl="Xa está descargada! Agora, ábrea" data-eu="Deskargatuta dago! Orain, ireki">Ja està baixada! Ara, obre-la</b></p>
         <p data-es="Toca el aviso de la descarga, o busca «kasa-fotos.apk» en la carpeta Descargas." data-en="Tap the download notification, or look for “kasa-fotos.apk” in your Downloads folder." data-gl="Toca o aviso da descarga, ou busca «kasa-fotos.apk» no cartafol Descargas." data-eu="Sakatu deskargaren abisua, edo bilatu «kasa-fotos.apk» Deskargak karpetan.">Toca l’avís de la baixada, o busca «kasa-fotos.apk» a la carpeta Baixades.</p>
-        <p><a href="kasa-fotos.apk" download data-es="¿No la encuentras? Descárgala otra vez" data-en="Can’t find it? Download it again" data-gl="Non a atopas? Descárgaa outra vez" data-eu="Ez duzu aurkitzen? Deskargatu berriro">No la trobes? Torna-la a baixar</a></p>
+        <p><a href="kasa-fotos.apk" download data-compta="fotos-apk" data-es="¿No la encuentras? Descárgala otra vez" data-en="Can’t find it? Download it again" data-gl="Non a atopas? Descárgaa outra vez" data-eu="Ez duzu aurkitzen? Deskargatu berriro">No la trobes? Torna-la a baixar</a></p>
       </div>
       <p class="legal" style="margin-top:12px;font-size:14px"><span data-es="Para tabletas y móviles con Android 8 o posterior: no funciona en iPhone ni iPad. En catalán, castellano, gallego, euskera e inglés." data-en="For tablets and phones with Android 8 or later: it does not work on iPhone or iPad. In Catalan, Spanish, Galician, Basque and English." data-gl="Para tabletas e móbiles con Android 8 ou posterior: non funciona en iPhone nin iPad. En galego, catalán, éuscaro, castelán e inglés." data-eu="Android 8 edo berriagoa duten tableta eta mugikorretarako: ez dabil iPhone edo iPadean. Euskaraz, katalanez, galegoz, gaztelaniaz eta ingelesez.">Per a tauletes i mòbils amb Android 8 o posterior: no funciona en iPhone ni iPad. En català, castellà, gallec, euskera i anglès.</span></p>
       <p class="legal" style="margin-top:8px;font-size:14px"><span data-es="Gratis, sin anuncios, sin cuentas y sin pagos." data-en="Free, no ads, no accounts and no payments." data-gl="De balde, sen anuncios, sen contas e sen pagamentos." data-eu="Doan, iragarkirik gabe, konturik gabe eta ordainketarik gabe.">Gratis, sense anuncis, sense comptes i sense pagaments.</span></p>
@@ -61,5 +62,6 @@
     <div class="wrap"><p>© 2026 Kasa Apps · <a href="../fotos/privacitat/"><span data-es="Privacidad" data-en="Privacy" data-gl="Privacidade" data-eu="Pribatutasuna">Privacitat</span></a></p></div>
   </footer>
   <script src="../fotos/botiga.js?v=20261229c"></script>
+  <script src="../comptador.js?v=1"></script>
 </body>
 </html>
