@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title data-i18n="titleInv">Kasa Inversió · Properament</title>
-  <meta name="description" content="Kasa Inversió: gestiona la teva cartera d’inversió. Una app per a petits inversors, en català. Properament." />
+  <title data-i18n="titleInv">Kasa Inversió · Tu cartera a casa</title>
+  <meta name="description" content="Kasa Inversió: tu cartera a casa. Fons, ETFs i accions, coste fiscal FIFO i estimació de la Renda, amb veu en català, gallec i basc. Gratis, per a Android." />
   <meta name="theme-color" content="#FBF8F2" />
   <link rel="canonical" href="https://kasaapps.cat/inversio/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kasa Apps" />
-  <meta property="og:title" content="Kasa Inversió · Properament" />
-  <meta property="og:description" content="Kasa Inversió: gestiona la teva cartera d’inversió. Una app per a petits inversors, en català. Properament." />
+  <meta property="og:title" content="Kasa Inversió · Tu cartera a casa" />
+  <meta property="og:description" content="Fons, ETFs i accions, coste fiscal FIFO i estimació de la Renda. Gratis, per a Android." />
   <meta property="og:image" content="https://kasaapps.cat/img/kasa-fit-og.jpg" />
   <meta property="og:url" content="https://kasaapps.cat/inversio/" />
   <link rel="icon" href="../img/kasa-apps-64.png" />
@@ -19,27 +19,69 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261229d" />
+  <link rel="stylesheet" href="../style.css?v=20261230a" />
+  <style>
+    .feat { margin: 0; padding: 0; list-style: none; }
+    .feat li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; color: var(--sub); }
+    .feat li:first-child { border: 0; padding-top: 0; }
+    .feat li:last-child { padding-bottom: 0; }
+    .feat b { display: block; color: var(--fg); font-size: 17px; }
+    .steps { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.45; }
+    .steps li + li { margin-top: 8px; }
+    .big { width: 100%; justify-content: center; min-height: 56px; margin-top: 16px; margin-bottom: 18px; }
+    .nota { margin-top: 12px; font-size: 14px; color: var(--sub); line-height: 1.45; }
+    .nota + .nota { margin-top: 8px; }
+    h2 { margin-top: 26px; }
+  </style>
 </head>
 <body>
   <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="gl">GL</button><button type="button" data-l="eu">EU</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
   <main class="wrap">
     <a class="back" href="../">‹ Kasa Apps</a>
-    <div class="hero coming-h">
+    <div class="hero">
       <img src="../img/kasa-inversio-192.png" alt="Icona de Kasa Inversió" width="112" height="112" />
       <h1>Kasa <span>Inversió</span></h1>
       <p class="sub" data-i18n="invSub">Gestiona la teva cartera d’inversió</p>
+      <p class="tags" data-i18n="invTags">Gratis · En català, gallec i basc · Sense anuncis · Sense registres</p>
+      <span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0zM9.5 6.6a.8.8 0 1 0 0 .01zM14.5 6.6a.8.8 0 1 0 0 .01z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span>
     </div>
-    <div class="card soonbox">
-      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="soon">Properament</span></span>
-      <p data-i18n="invDesc">Una app pensada per a petits inversors, i en català. Aviat la trobaràs a Google Play.</p>
+    <div class="card">
+      <ul class="feat">
+        <li><b data-i18n="invF1t">Tota la cartera en un lloc</b><span data-i18n="invF1">Fons, ETFs i accions, amb el valor d’avui i la rendibilitat de cada inversió.</span></li>
+        <li><b data-i18n="invF2t">Cost fiscal FIFO</b><span data-i18n="invF2">Cada venda calcula la plusvàlua amb el criteri FIFO, i els traspassos entre fons no tributen.</span></li>
+        <li><b data-i18n="invF3t">Quant pagaries a la Renda</b><span data-i18n="invF3">Abans de vendre, veus quant pagaries de més a l’impost de l’estalvi.</span></li>
+        <li><b data-i18n="invF4t">Les dades són teves</b><span data-i18n="invF4">Es guarden només al teu mòbil. Sense anuncis, sense comptes i sense pagaments.</span></li>
+      </ul>
+    </div>
+    <h2 data-i18n="parkH">Baixa-la gratis</h2>
+    <div class="card">
+      <div id="ios" hidden>
+        <p><b data-i18n="invIos">Kasa Inversió és només per a Android</b></p>
+        <p data-i18n="invIos2">No es pot instal·lar en un iPhone. Obre aquesta pàgina des d’un mòbil Android per baixar-la.</p>
+      </div>
+      <ol class="steps">
+        <li data-i18n="pkSt1">Baixa l’app al mòbil i obre l’arxiu.</li>
+        <li data-i18n="pkSt2">Si Android ho demana, permet instal·lar apps des del navegador. És normal: no ve de Google Play.</li>
+        <li data-i18n="invSt3">Obre Kasa Inversió i afegeix la primera inversió.</li>
+      </ol>
+      <a class="play big" id="baixa" data-compta="inversio-apk" data-apk="kasa-inversio.apk" data-mida="5970000" data-app="cat.kasainversion.app" data-obre="intent://#Intent;action=android.intent.action.MAIN;package=cat.kasainversion.app;end" href="kasa-inversio.apk" download><span>Baixa-la per a Android</span></a>
+      <p class="comptador" data-comptador="inversio-apk" hidden></p>
+      <div id="fet" role="status" hidden>
+        <p><b data-i18n="invFet">Ja està baixada! Ara, obre-la</b></p>
+        <p data-i18n="invFet2">Toca l’avís de la baixada, o busca «kasa-inversio.apk» a la carpeta Baixades.</p>
+        <p><a href="kasa-inversio.apk" download data-compta="inversio-apk" data-i18n="pkFet3">No la trobes? Torna-la a baixar</a></p>
+      </div>
+      <p class="nota" data-i18n="invNota">Versió de prova, per a mòbils amb Android 7 o posterior. Pot tenir errors: encara no és l’app de Google Play.</p>
+      <p class="nota" data-i18n="invPriv">Privacitat: la cartera només es guarda al teu mòbil. Per als preus es consulta un proveïdor de cotitzacions, sense enviar-hi el detall de la teva cartera.</p>
     </div>
   </main>
 
   <footer>
     <div class="wrap"><p>© 2026 Kasa Apps</p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
-  <script src="../i18n.js?v=20261229d"></script>
+  <script src="../i18n.js?v=20261230a"></script>
+  <script src="../baixada.js?v=1"></script>
+  <script src="../comptador.js?v=1"></script>
   <script src="../nav.js?v=3"></script>
 </body>
 </html>
