@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-i18n="title">Kasa Apps · Apps fetes amb cura, en català, gallec i basc</title>
   <meta name="description" content="Kasa Apps fa aplicacions mòbils en català, gallec i basc, senzilles, sense anuncis i sense registres. La primera: Kasa Fit, exercicis a casa." />
-  <meta name="theme-color" content="#FBF8F2" />
+  <meta name="theme-color" content="#F5F4F0" />
   <link rel="canonical" href="https://kasaapps.cat/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kasa Apps" />
@@ -18,81 +18,95 @@
   <link rel="apple-touch-icon" href="img/kasa-apps-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20261229d" />
   <style>
-    /* portada: targetes més netes, icones grans i una fletxa rodona */
-    .home header { text-align: left; padding: calc(64px + env(safe-area-inset-top, 0px)) 0 20px; }
-    .home .roof { margin: 0 0 10px; width: 46px; height: 24px; }
-    .home h1 { font-size: clamp(42px, 12vw, 56px); }
-    .home .tagline { margin-top: 10px; max-width: 24ch; font-size: 17px; font-weight: 500; line-height: 1.4; }
-    .home .apps { gap: 14px; }
-    .home .btn { gap: 16px; padding: 16px; border: 0; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(22 24 29 / .05), 0 14px 34px rgb(60 45 10 / .10); }
-    .home .btn img { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 6px 16px rgb(0 0 0 / .18); }
-    .home .btn b { font-size: 22px; letter-spacing: .01em; }
-    .home .btn .t { flex: 1; }
-    .home .btn small { margin-top: 4px; font-size: 15px; font-weight: 500; line-height: 1.35; }
-    .home .plat { margin-top: 10px; padding: 4px 11px 4px 9px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--sub); }
-    .home .btn .ar { display: grid; place-items: center; flex: none; width: 38px; height: 38px; margin-left: auto; padding: 0; border-radius: 50%; background: var(--fg); color: #FFFFFF; font-size: 22px; line-height: 1; }
-    .home .btn:active { transform: scale(.985); }
-    .home .talk .card { padding: 20px; }
-    .home .talk h2 { margin-top: 10px; }
-    .home .why .ic { border-radius: 14px; }
-    .home footer { padding-top: 22px; }
+    /* portada (proposta C): fons clar, targetes blanques per lliscar, botó «Obre» en pastilla */
+    .home { --bg: #F5F4F0; --card: #FFFFFF; --ink: #0F1115; --sub: #6B6F78; --line: #E7E5DF; }
+    .home body, body.home { background: var(--bg); color: var(--ink); font-family: Barlow, system-ui, sans-serif; }
+    .home .nav { display: flex; align-items: center; justify-content: space-between; padding: calc(18px + env(safe-area-inset-top, 0px)) 22px 0; }
+    .home .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+    .home .brand i { width: 9px; height: 9px; border-radius: 50%; background: #C8961E; display: inline-block; }
+    .home .lang { position: static; background: none; border: 0; padding: 0; }
+    .home .lang button { font-size: 13px; color: var(--sub); }
+    .home .lang button[aria-pressed="true"] { background: var(--ink); color: #FFF; }
+    .home .hero { padding: 34px 22px 0; }
+    .home .hero h1 { margin: 0; font-family: Barlow, system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 10vw, 44px); line-height: 1.04; letter-spacing: -.02em; color: var(--ink); text-transform: none; }
+    .home .hero p { margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: var(--sub); max-width: 30ch; }
+    .home .rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 22px 4px; scroll-padding: 0 22px; scrollbar-width: none; }
+    .home .rail::-webkit-scrollbar { display: none; }
+    .home .card-app { flex: 0 0 72%; max-width: 300px; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 22px 20px 20px; box-shadow: 0 1px 2px rgb(0 0 0 / .03), 0 18px 40px -18px rgb(0 0 0 / .18); display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+    .home .card-app img { width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 12px 24px -10px rgb(0 0 0 / .45); }
+    .home .card-app h2 { margin: 20px 0 0; font-family: Barlow, system-ui, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.01em; text-transform: none; color: var(--ink); }
+    .home .card-app p { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--sub); min-height: 42px; }
+    .home .card-app .foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .home .chip { font-size: 12.5px; font-weight: 600; color: var(--sub); display: inline-flex; align-items: center; gap: 6px; }
+    .home .chip svg { width: 13px; height: 13px; color: #3DDC84; flex: none; }
+    .home .open { padding: 9px 16px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: 14px; font-weight: 600; }
+    .home .card-app:active { transform: scale(.985); }
+    .home .dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+    .home .dots i { width: 6px; height: 6px; border-radius: 3px; background: #D5D2CA; }
+    .home .dots i:first-child { width: 20px; background: var(--ink); }
+    .home .talk { margin: 26px 22px 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+    .home .talk h2 { margin: 0; font-family: Barlow, system-ui, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    .home .talk > p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--sub); }
+    .home .talk .mail { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; }
+    .home .talk .mail svg { width: 20px; height: 20px; }
+    .home .talk .legal { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--sub); }
+    .home .talk .legal a { color: var(--ink); }
+    .home footer { margin-top: 24px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--sub); }
+    .home footer p { font-size: 12.5px; }
   </style>
 </head>
 <body class="home">
-  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="gl">GL</button><button type="button" data-l="eu">EU</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
-  <header>
-    <div class="wrap">
-      <svg class="roof" viewBox="0 0 84 42" aria-hidden="true"><path d="M6 38 42 6l36 32" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h1>Kasa <span>Apps</span></h1>
-      <p class="tagline" data-i18n="tagline">Apps fetes amb cura, en català, gallec i basc</p>
+  <nav class="nav">
+    <div class="brand"><i></i>Kasa Apps</div>
+    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="gl">GL</button><button type="button" data-l="eu">EU</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
+  </nav>
+  <main>
+    <section class="hero">
+      <h1 data-i18n="heroH">Apps fetes amb cura, per a la vida diària.</h1>
+      <p data-i18n="heroP">Gratis, sense anuncis i sense registres. En català, gallec i basc.</p>
+    </section>
+    <div class="rail" data-i18n-aria="nav" aria-label="Les nostres apps">
+      <a class="card-app" href="fit/">
+        <img src="img/kasa-fit-192.png" alt="" width="104" height="104" />
+        <h2>Kasa Fit</h2>
+        <p data-i18n="fitSub">El teu gimnàs a casa, en català, gallec i basc</p>
+        <div class="foot"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0z"/></svg><span data-i18n="platFit">Android · Aviat a iPhone</span></span><span class="open" data-i18n="open">Obre</span></div>
+      </a>
+      <a class="card-app" href="fotos/">
+        <img src="img/kasa-fotos-192.png" alt="" width="104" height="104" />
+        <h2>Kasa Fotos</h2>
+        <p data-i18n="fotosSub">La tauleta o el mòbil, un marc de fotos</p>
+        <div class="foot"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span><span class="open" data-i18n="open">Obre</span></div>
+      </a>
+      <a class="card-app" href="parking/">
+        <img src="img/kasa-parking-192.png" alt="" width="104" height="104" />
+        <h2>Kasa Parking</h2>
+        <p data-i18n="parkSub">On està? Recorda on has aparcat</p>
+        <div class="foot"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span><span class="open" data-i18n="open">Obre</span></div>
+      </a>
+      <a class="card-app" href="inversio/">
+        <img src="img/kasa-inversio-192.png" alt="" width="104" height="104" />
+        <h2>Kasa Inversió</h2>
+        <p data-i18n="invSub">Gestiona la teva cartera d’inversió</p>
+        <div class="foot"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span><span class="open" data-i18n="open">Obre</span></div>
+      </a>
     </div>
-  </header>
-
-  <main class="wrap">
-    <nav class="apps" aria-label="Les nostres apps" data-i18n-aria="nav">
-      <a class="btn" href="fit/">
-        <img src="img/kasa-fit-192.png" alt="" width="60" height="60" />
-        <span class="t"><b>Kasa Fit</b><small data-i18n="fitSub">El teu gimnàs a casa, en català, gallec i basc</small><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0zM9.5 6.6a.8.8 0 1 0 0 .01zM14.5 6.6a.8.8 0 1 0 0 .01z"/></svg><span data-i18n="platFit">Android · Aviat a iPhone</span></span></span>
-        <span class="ar" aria-hidden="true">›</span>
-      </a>
-      <a class="btn" href="fotos/">
-        <img src="img/kasa-fotos-192.png" alt="" width="60" height="60" />
-        <span class="t"><b>Kasa Fotos</b><small data-i18n="fotosSub">La tauleta o el mòbil, un marc de fotos</small><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0zM9.5 6.6a.8.8 0 1 0 0 .01zM14.5 6.6a.8.8 0 1 0 0 .01z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span></span>
-        <span class="ar" aria-hidden="true">›</span>
-      </a>
-      <a class="btn" href="parking/">
-        <img src="img/kasa-parking-192.png" alt="" width="60" height="60" />
-        <span class="t"><b>Kasa Parking</b><small data-i18n="parkSub">On està? Recorda on has aparcat</small><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0zM9.5 6.6a.8.8 0 1 0 0 .01zM14.5 6.6a.8.8 0 1 0 0 .01z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span></span>
-        <span class="ar" aria-hidden="true">›</span>
-      </a>
-      <a class="btn" href="inversio/">
-        <img src="img/kasa-inversio-192.png" alt="" width="60" height="60" />
-        <span class="t"><b>Kasa Inversió</b><small data-i18n="invSub">Gestiona la teva cartera d’inversió</small><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0zM9.5 6.6a.8.8 0 1 0 0 .01zM14.5 6.6a.8.8 0 1 0 0 .01z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span></span>
-        <span class="ar" aria-hidden="true">›</span>
-      </a>
-    </nav>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <section class="talk" aria-labelledby="talk-h">
       <h2 id="talk-h" data-i18n="talkH">Parlem?</h2>
-      <div class="card">
-        <p data-i18n="talkIntro">Faig les apps escoltant qui les fa servir. <b>Escriu-me</b> per qualsevol d’aquests motius:</p>
-        <ul class="why">
-          <li><span class="ic" aria-hidden="true">🐞</span><span data-i18n="why1"><b>Has trobat un error</b>Explica’m què ha passat, a quina app i amb quin mòbil. Si pots, adjunta una captura de pantalla.</span></li>
-          <li><span class="ic" aria-hidden="true">💡</span><span data-i18n="why2"><b>Tens una idea de millora</b>Alguna cosa que hi trobes a faltar, una opció que t’aniria bé, un text que no s’entén…</span></li>
-          <li><span class="ic" aria-hidden="true">✨</span><span data-i18n="why3"><b>Vols una app a mida</b>Tens una idea d’app (per a tu, la teva entitat o el teu negoci)? Explica-me-la i en parlem.</span></li>
-        </ul>
-        <a class="play mail" data-i18n-mail href="mailto:info@kasaapps.cat?subject=Kasa%20Apps%3A%20suggeriment&amp;body=Explica%E2%80%99m-ho%20aqu%C3%AD%3A%0D%0A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span data-i18n="write">Escriu-me</span></a>
-        <p class="legal" data-i18n="talkLegal">S’obrirà el teu correu amb un missatge preparat. Si no s’obre, escriu a <a href="mailto:info@kasaapps.cat">info@kasaapps.cat</a>. Llegeixo tots els missatges i responc tan aviat com puc. Només faig servir el teu correu per contestar-te.</p>
-      </div>
+      <p data-i18n="talkIntro">Faig les apps escoltant qui les fa servir. Escriu-me si has trobat un error, tens una idea o vols una app a mida.</p>
+      <a class="mail" data-i18n-mail href="mailto:info@kasaapps.cat?subject=Kasa%20Apps%3A%20suggeriment&amp;body=Explica%E2%80%99m-ho%20aqu%C3%AD%3A%0D%0A"><span data-i18n="write">Escriu-me</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="legal" data-i18n="talkLegal">S’obrirà el teu correu amb un missatge preparat. Si no s’obre, escriu a <a href="mailto:info@kasaapps.cat">info@kasaapps.cat</a>. Llegeixo tots els missatges i responc tan aviat com puc. Només faig servir el teu correu per contestar-te.</p>
     </section>
   </main>
 
   <footer>
-    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="ver"><span data-i18n="versio">Versió</span> <span id="versio">1.4</span><span id="visites" hidden></span></p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
+    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="ver"><span data-i18n="versio">Versió</span> <span id="versio">1.5</span><span id="visites" hidden></span></p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
-  <script src="i18n.js?v=20261230a"></script>
+  <script src="i18n.js?v=20261230b"></script>
   <script src="nav.js?v=3"></script>
 </body>
 </html>
