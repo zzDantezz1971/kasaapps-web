@@ -46,7 +46,8 @@
     .home .card-app:active { transform: scale(.985); }
     .home .dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
     .home .dots i { width: 6px; height: 6px; border-radius: 3px; background: #D5D2CA; }
-    .home .dots i:first-child { width: 20px; background: var(--ink); }
+    .home .dots i { transition: width .25s, background-color .25s; }
+    .home .dots i.on { width: 20px; background: var(--ink); }
     .home .talk { margin: 26px 22px 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
     .home .talk h2 { margin: 0; font-family: Barlow, system-ui, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink); }
     .home .talk > p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--sub); }
@@ -94,7 +95,7 @@
         <div class="foot"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM6.3 9a5.7 5 0 0 1 11.4 0z"/></svg><span data-i18n="onlyAndroid">Només per a Android</span></span><span class="open" data-i18n="open">Obre</span></div>
       </a>
     </div>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     <section class="talk" aria-labelledby="talk-h">
       <h2 id="talk-h" data-i18n="talkH">Parlem?</h2>
       <p data-i18n="talkIntro">Faig les apps escoltant qui les fa servir. Escriu-me si has trobat un error, tens una idea o vols una app a mida.</p>
@@ -104,9 +105,25 @@
   </main>
 
   <footer>
-    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="ver"><span data-i18n="versio">Versió</span> <span id="versio">1.5</span><span id="visites" hidden></span></p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
+    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="ver"><span data-i18n="versio">Versió</span> <span id="versio">1.6</span><span id="visites" hidden></span></p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
   <script src="i18n.js?v=20261230b"></script>
   <script src="nav.js?v=3"></script>
+  <script>
+  /* Els punts sota les targetes segueixen la que es veu */
+  (function () {
+    var r = document.querySelector('.home .rail'), d = document.querySelectorAll('.home .dots i');
+    if (!r || !d.length) return;
+    var c = r.querySelectorAll('.card-app'), ara = -1;
+    function mira() {
+      var x = r.scrollLeft, n = 0, m = Infinity;
+      for (var i = 0; i < c.length; i++) { var k = Math.abs(c[i].offsetLeft - r.offsetLeft - x - parseFloat(getComputedStyle(r).paddingLeft)); if (k < m) { m = k; n = i; } }
+      if (x + r.clientWidth >= r.scrollWidth - 2) n = c.length - 1;
+      n = Math.min(n, d.length - 1);
+      if (n !== ara) { ara = n; for (var j = 0; j < d.length; j++) d[j].classList.toggle('on', j === n); }
+    }
+    r.addEventListener('scroll', mira, { passive: true }); addEventListener('resize', mira); mira();
+  })();
+  </script>
 </body>
 </html>
