@@ -13,4 +13,6 @@ Web de Kasa Apps: https://kasaapps.cat (GitHub Pages, branca main).
 
 - `parking/`: la pàgina de Kasa Parking (On està?). L'APK es baixa d'aquí mateix (`parking/kasa-parking.apk`, amb el progrés al botó, com Kasa Marc de fotos: `baixada.js`). Cada versió nova d'On està?: copiar el `kasa-parking.apk` de la «release» d'`On-esta` a `parking/kasa-parking.apk` (l'avís dins de l'app continua fent servir GitHub).
 
+- `organitzar/`: la pàgina de Kasa Organitzar Fotos. Cada versió nova: copiar el `kasa-fotos.apk` de la «release» de `Kasa-Gestion-Fotos` a `organitzar/kasa-organitzar-fotos.apk`. No confondre amb `fotos/kasa-fotos.apk`, que és la de Kasa Marc de fotos.
+
 - Versió de la web: dins d'`index.html` (`<span id="versio">`, al peu de la portada). Pujar-la a cada canvi publicat; si un canvi toca un .js o un .css, pujar també el seu `?v=` a tots els HTML perquè el mòbil no faci servir el vell. Al costat, el comptador de visites (`nav.js`, un cop per sessió).

@@ -38,6 +38,10 @@
     {
       "platform": "play",
       "id": "cat.kasainversion.app"
+    },
+    {
+      "platform": "play",
+      "id": "cat.kasafotos.app"
     }
   ]
 }
