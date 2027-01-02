@@ -1,4 +1,4 @@
-/* Baixada de l'APK des de kasaapps.cat (Kasa Fotos i Kasa Parking): el botó #baixa s'omple amb el progrés i, en acabar,
+/* Baixada de l'APK des de kasaapps.cat (Kasa Marc de fotos i Kasa Parking): el botó #baixa s'omple amb el progrés i, en acabar,
    surt el recuadre #fet «Ja està baixada!». En iPhone/iPad, l'avís #ios en lloc del botó. Si l'app ja hi és
    instal·lada (Chrome per a Android; l'app ho declara amb asset_statements), el botó la fa obrir.
    El botó porta data-apk (l'arxiu), data-mida (mida aproximada, per al progrés), data-app (paquet) i data-obre (intent).

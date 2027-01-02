@@ -1,4 +1,4 @@
-// Pàgines de Kasa Fotos: idioma. La descàrrega és a /baixada.js.
+// Pàgines de Kasa Marc de fotos: idioma. La descàrrega és a /baixada.js.
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   /* Idioma: el català és a l'HTML; la resta, als atributs data-gl, data-eu, data-es i data-en.
