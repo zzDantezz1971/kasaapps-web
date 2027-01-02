@@ -74,8 +74,14 @@
     .home .talk .mail svg { width: 20px; height: 20px; }
     .home .talk .legal { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--sub); }
     .home .talk .legal a { color: var(--ink); }
-    .home footer { margin-top: 24px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--sub); }
-    .home footer p { font-size: 12.5px; }
+    /* peu: la mateixa franja negra de dalt, i el «Parlem?» hi va a cavall */
+    .home .talk { position: relative; z-index: 1; }
+    .home main { flex: none; } /* en pantalles altes, el que sobra és negre */
+    .home footer { flex: 1; margin-top: calc(-1 * var(--munta)); padding: calc(24px + var(--munta)) 0 calc(26px + env(safe-area-inset-bottom, 0px)); background: radial-gradient(300px 150px at 50% 62%, #3A2F14, transparent 75%), #0E0E0F; color: #B9B5AA; text-align: center; }
+    .home footer p { margin: 0; font-size: 13px; line-height: 1.4; color: #B9B5AA; opacity: 1; }
+    .home footer p + p { margin-top: 5px; }
+    .home footer .nom { font: 800 27px/1 'Barlow Condensed', sans-serif; color: #FFF; }
+    .home footer .nom b { font-weight: inherit; color: #F0C761; }
   </style>
 </head>
 <body class="home">
@@ -143,7 +149,7 @@
   </main>
 
   <footer>
-    <div class="wrap"><p>© 2026 Kasa Apps</p><p class="ver"><span data-i18n="versio">Versió</span> <span id="versio">1.13</span><span id="visites" hidden></span></p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
+    <div class="wrap"><p class="nom">Kasa <b>Apps</b></p><p class="ver">© 2026 · <span data-i18n="versio">Versió</span> <span id="versio">1.14</span><span id="visites" hidden></span></p><p class="geo" data-i18n="geo">L’idioma es tria segons la regió des d’on et connectes, sense cookies. El pots canviar a dalt.</p></div>
   </footer>
   <script src="i18n.js?v=20270102c"></script>
   <script src="nav.js?v=3"></script>
